@@ -1,0 +1,1271 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="筆記放在自己的資料夾，AI 才讀得懂你；但大腦不外包。">
+<meta name="author" content="佳臨">
+<link rel="canonical" href="https://talks.iterlab.dev/obsidian-ai-2026/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Obsidian 入門：讓 AI 讀懂你的筆記">
+<meta property="og:description" content="筆記放在自己的資料夾，AI 才讀得懂你；但大腦不外包。">
+<meta property="og:url" content="https://talks.iterlab.dev/obsidian-ai-2026/">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary">
+</head>
+<body>
+<title>Obsidian 入門：讓 AI 讀懂你的筆記</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+/* ---------- tokens：本場預設深色，側欄按鈕切淺色（不跟隨系統或外框主題） ---------- */
+:root{
+  color-scheme:dark;
+  --bg:#0D1B2A;
+  --surface:#16273A;
+  --surface-2:#23344D;
+  --ink:#E6E8EB;
+  --ink-2:#C8D0D8;
+  --muted:#A8B0B8;
+  --line:#2A3E58;
+  --line-strong:#3A5273;
+  --gold:#C9A15A;
+  --gold-soft:rgba(201,161,90,.14);
+  --gold-line:rgba(201,161,90,.5);
+  --accent-text:#C9A15A;
+  --mark:#C9A15A;
+  --mark-ink:#0D1B2A;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.28);
+  --term-bg:#0B1622;
+  --term-ink:#D8DEE6;
+  --term-dim:#7C8A9A;
+  --sidebar-w:280px;
+  --maxw:760px;
+}
+:root[data-look="light"]{
+  color-scheme:light;
+  --bg:#FAF9F8;
+  --surface:#FFFFFF;
+  --surface-2:#EFF1F3;
+  --ink:#0D1B2A;
+  --ink-2:#23344D;
+  --muted:#616E7C;
+  --line:#D9DDE1;
+  --line-strong:#A8B0B8;
+  --gold-soft:rgba(201,161,90,.16);
+  --gold-line:rgba(201,161,90,.45);
+  --accent-text:#0D1B2A;
+  --mark:#F7E26B;
+  --mark-ink:#16181B;
+  --shadow:0 1px 2px rgba(13,27,42,.06), 0 8px 24px rgba(13,27,42,.06);
+}
+mark{
+  background:linear-gradient(176deg,transparent 14%,var(--mark) 14%,var(--mark) 86%,transparent 86%);
+  color:var(--mark-ink);font-weight:700;padding:0 .18em;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+}
+mark strong{color:inherit}
+
+/* 卡片配色沿用第一版：深色＝深藍卡、AI 藍灰、我／重點深橄欖；淺色＝白卡、淺藍、淺黃 */
+:root{--c-ai:#1b2f52;--c-me:#3d3618;--c-ai-ring:#3A5273}
+:root:not([data-look="light"]) mark{--mark:#5c5220;--mark-ink:#F3F4F6}
+.duo .b:not(.me),.ladder .r:not(:nth-child(3)),.tree .br>div:not(.me){background:var(--c-ai)}
+.duo .b.me,.ladder .r:nth-child(3),.tree .br>div.me,.step.key,.step.me,.pipe .p.key,.skills div.live{background:var(--c-me)}
+.step:not(.me):not(.key) .step-num{background:var(--c-ai);border-color:var(--c-ai-ring)}
+:root[data-look="light"]{--c-ai:#E8EFFC;--c-me:#FBF3C9;--c-ai-ring:#9DB6E8}
+:root[data-look="light"] :is(details.card,.step,.pipe .p,.duo .b,.ladder .r,.tree .q,.tree .br>div,.skills div,.readers,.rd div,.table-wrap){
+  --surface:#FFFFFF;--surface-2:#F5F7FA;--bg:#FFFFFF;
+  --ink:#0D1B2A;--ink-2:#23344D;--muted:#5B6672;--line:#D9DDE1;--line-strong:#A8B0B8;
+  --accent-text:#0D1B2A;--gold-soft:#FBF3C9;--gold-line:rgba(201,161,90,.7);
+  color:var(--ink);
+}
+.table-wrap table{color:var(--ink)}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  font-size:18px;
+  line-height:1.9;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:"Noto Serif TC",Georgia,"Songti TC",serif;text-wrap:balance;margin:0}
+a{color:inherit}
+.sec a[href^="http"]{color:var(--accent-text);text-underline-offset:3px;text-decoration-thickness:1px}
+strong{font-weight:700;color:var(--ink)}
+code{font-family:"JetBrains Mono","Noto Sans TC",ui-monospace,monospace;font-size:.9em;
+  background:var(--surface-2);border-radius:3px;padding:.1em .38em}
+
+/* ---------- layout ---------- */
+.shell{display:flex;align-items:flex-start}
+
+.sidebar{
+  position:sticky;top:0;flex:0 0 var(--sidebar-w);width:var(--sidebar-w);
+  height:100vh;display:flex;flex-direction:column;
+  border-right:1px solid var(--line);background:var(--surface);
+}
+.side-head{padding:26px 22px 16px;border-bottom:1px solid var(--line)}
+.side-head .t{font-family:"Noto Serif TC",serif;font-weight:700;font-size:17px;line-height:1.5}
+.side-head .s{margin-top:7px;font-size:13px;color:var(--muted)}
+.side-head .bar{margin-top:14px;width:44px;height:2px;background:var(--gold)}
+
+.progress{padding:14px 22px 10px}
+.progress-label{font-size:12px;color:var(--muted);letter-spacing:.06em;display:flex;justify-content:space-between}
+.progress-track{margin-top:7px;height:3px;background:var(--surface-2);border-radius:2px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--gold);transition:width .18s linear}
+
+.toc{flex:1;overflow-y:auto;padding:4px 12px 28px}
+.toc-part{margin:18px 10px 6px;font-size:12px;letter-spacing:.12em;color:var(--muted)}
+.toc a{
+  display:flex;gap:10px;align-items:baseline;padding:7px 10px;border-radius:6px;
+  text-decoration:none;color:var(--ink-2);font-size:14.5px;line-height:1.55;
+}
+.toc a:hover{background:var(--surface-2)}
+.toc a .n{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--muted);flex:none;width:17px}
+.toc a.on{background:var(--gold-soft);color:var(--ink);font-weight:500}
+.toc a.on .n{color:var(--accent-text)}
+
+.sidebar-foot{padding:12px 22px 18px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+  font:inherit;font-size:13px;padding:6px 12px;border-radius:6px;cursor:pointer;
+  border:1px solid var(--line-strong);background:transparent;color:var(--ink-2);
+}
+.btn:hover{background:var(--surface-2)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.main{flex:1;min-width:0}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:24px;padding-block:0 96px}
+.topbar{display:none}
+
+/* ---------- hero ---------- */
+.hero{border-bottom:1px solid var(--line);margin-bottom:54px;padding-block:58px 42px}
+.kicker{font-size:13px;letter-spacing:.18em;color:var(--muted);margin-bottom:14px}
+.hero-art{margin:0 0 34px;border-radius:12px;overflow:hidden;aspect-ratio:3/2;background:var(--surface)}
+.hero-art img{display:block;width:100%;height:100%;object-fit:cover;margin:0;border:0;border-radius:0}
+.hero-light{display:none!important}
+:root[data-look="light"] .hero-dark{display:none!important}
+:root[data-look="light"] .hero-light{display:block!important}
+@media (max-width:640px){.hero-art{aspect-ratio:4/3;margin-inline:-4px}}
+.hero h1{font-size:clamp(32px,5.4vw,46px);line-height:1.32}
+.hero .lede{margin-top:20px;color:var(--ink-2);font-size:19px}
+.hero-meta{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:14.5px;color:var(--muted)}
+.hero-meta b{color:var(--ink-2);font-weight:500}
+.rule-gold{height:2px;width:52px;background:var(--gold);margin-top:28px}
+
+/* ---------- sections ---------- */
+.sec{padding-block:46px 0;scroll-margin-top:24px}
+.sec-head{display:flex;gap:14px;align-items:baseline;margin-bottom:6px}
+.sec-num{font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--accent-text);flex:none}
+.sec h2{font-size:28px;line-height:1.4}
+.sec h3{font-size:20px;margin-top:38px}
+.sec h4{font-size:17px;margin-top:28px;color:var(--ink-2)}
+.sec p{margin:15px 0}
+.dek{color:var(--muted);font-size:16px;margin-top:2px !important}
+.part-break{
+  margin-top:74px;padding-block:32px;border-top:2px solid var(--ink);
+  display:flex;align-items:baseline;gap:16px;
+}
+.part-break .p-n{font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.16em;color:var(--accent-text)}
+.part-break h2{font-size:32px}
+
+ul.list,ol.list{margin:16px 0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+ul.list>li{position:relative;padding-left:20px}
+ul.list>li::before{content:"";position:absolute;left:3px;top:.85em;width:5px;height:5px;
+  border-radius:50%;background:var(--gold)}
+ol.list{counter-reset:li}
+ol.list>li{position:relative;padding-left:30px;counter-increment:li}
+ol.list>li::before{content:counter(li);position:absolute;left:0;top:.08em;
+  font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--accent-text)}
+.list ul{margin:8px 0 0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.list ul>li{position:relative;padding-left:16px;color:var(--ink-2);font-size:16.5px}
+.list ul>li::before{content:"";position:absolute;left:2px;top:.88em;width:5px;height:1.5px;background:var(--line-strong)}
+
+/* ---------- callout ---------- */
+.note{
+  margin:24px 0;padding:18px 20px;border-left:3px solid var(--gold);
+  background:var(--gold-soft);border-radius:0 7px 7px 0;
+}
+.note p{margin:0}
+.note p + p{margin-top:10px}
+.note .t{font-weight:700;display:block;margin-bottom:6px;font-size:16px}
+.quote{
+  margin:28px 0;padding:24px 26px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  font-family:"Noto Serif TC",serif;font-size:21px;line-height:1.75;text-wrap:balance;
+}
+
+/* ---------- cards ---------- */
+.cards{display:grid;gap:12px;margin:24px 0}
+.cards.two{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+details.card{border:1px solid var(--line);border-radius:9px;background:var(--surface);overflow:hidden}
+details.card>summary{
+  list-style:none;cursor:pointer;padding:15px 17px;display:flex;gap:12px;align-items:center;
+  font-weight:500;font-size:17px;
+}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::after{
+  content:"＋";margin-left:auto;color:var(--muted);font-size:15px;flex:none;
+  font-family:"JetBrains Mono",monospace;
+}
+details.card[open]>summary::after{content:"−"}
+details.card[open]>summary{border-bottom:1px solid var(--line)}
+details.card>summary:hover{background:var(--surface-2)}
+.card-tag{
+  font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.05em;
+  padding:3px 8px;border-radius:4px;background:var(--surface-2);color:var(--muted);flex:none;
+}
+.card-body{padding:6px 19px 17px;font-size:16.5px;color:var(--ink-2)}
+.card-body>*:first-child{margin-top:12px}
+.card-body strong{color:var(--ink)}
+
+/* ---------- table ---------- */
+.table-wrap{overflow-x:auto;margin:24px 0;border:1px solid var(--line);border-radius:9px}
+table{border-collapse:collapse;width:100%;font-size:16px;background:var(--surface)}
+th,td{padding:12px 15px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:var(--surface-2);font-weight:700;font-size:14.5px;white-space:nowrap;color:var(--ink)}
+tbody tr:last-child td{border-bottom:none}
+td:first-child{color:var(--ink);font-weight:500}
+
+/* ---------- flow：編號時間軸 ---------- */
+.flow{margin:28px 0}
+.flow-cap{font-size:13px;letter-spacing:.1em;color:var(--muted);margin-bottom:14px}
+.steps{display:flex;flex-direction:column;gap:13px}
+.step{
+  position:relative;display:flex;gap:15px;align-items:flex-start;
+  padding:15px 18px;border:1px solid var(--line);border-radius:9px;background:var(--surface);
+}
+.step + .step::before{
+  content:"";position:absolute;left:36px;top:-13px;width:2px;height:13px;background:var(--gold-line);
+}
+.step-num{
+  width:38px;height:38px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:"JetBrains Mono",monospace;font-size:13.5px;font-weight:700;
+  color:var(--accent-text);background:var(--gold-soft);border:2px solid var(--gold-line);
+}
+.step-c{flex:1;min-width:0}
+.step-t{font-weight:700;font-size:17px;line-height:1.5}
+.step-t code{font-size:.88em}
+.step-d{font-size:15.5px;color:var(--muted);margin-top:4px;line-height:1.7}
+.step.key{border-color:var(--gold);background:var(--gold-soft)}
+.step.me .step-num{background:var(--gold);color:#0D1B2A;border-color:var(--gold)}
+.step.quiet{background:var(--bg);border-style:dashed}
+
+.fork{display:grid;gap:13px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:13px}
+.fork .step{margin:0}
+.fork .step::before{display:none}
+.fork-q{margin:18px 0 0;padding-left:53px;font-size:15px;color:var(--muted)}
+.flow-foot{margin-top:14px;padding-left:53px;font-size:15px;color:var(--muted);line-height:1.7}
+
+.map-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:13px}
+.map-cell{padding:14px 15px;border-radius:8px;font-size:15.5px;line-height:1.65;
+  border:1px solid var(--line);background:var(--surface)}
+.map-cell h5{margin:0 0 6px;font-family:"JetBrains Mono",monospace;font-size:11.5px;
+  letter-spacing:.08em;color:var(--muted);font-weight:400}
+.map-cell.fog{background:var(--surface-2);color:var(--muted);border-style:dashed}
+.map-cell.front{border-color:var(--gold);background:var(--gold-soft)}
+
+/* ---------- terminal ---------- */
+.term{margin:24px 0;border-radius:9px;overflow:hidden;background:var(--term-bg);border:1px solid #1E3047}
+.term-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid #1E3047}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:#2F4A68;display:block}
+.term-bar span{margin-left:6px;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--term-dim)}
+.term pre{
+  margin:0;padding:16px 18px;overflow-x:auto;color:var(--term-ink);
+  font-family:"JetBrains Mono","Noto Sans TC",monospace;font-size:14px;line-height:1.8;
+}
+.term pre b{color:var(--gold);font-weight:400}
+.term pre i{color:var(--term-dim);font-style:normal}
+
+/* ---------- figures ---------- */
+figure{margin:28px 0}
+figure img{
+  display:block;width:100%;max-width:100%;height:auto;border-radius:9px;
+  border:1px solid var(--line);cursor:zoom-in;background:var(--surface);
+}
+figcaption{margin-top:10px;font-size:15px;color:var(--muted);line-height:1.75}
+.shot-pair{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.shot-pair figure{margin:0}
+.lightbox{
+  position:fixed;inset:0;z-index:50;background:rgba(8,16,26,.92);
+  display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out;
+}
+.lightbox img{max-width:100%;max-height:100%;border-radius:6px}
+
+/* ---------- footer ---------- */
+.foot{margin-top:80px;padding-top:28px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+.src-list{margin-top:12px}
+.card-body .src-line{margin-top:11px;font-size:15.5px;opacity:.92}
+.src-list li{font-size:16.5px}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .shell{display:block}
+  .sidebar{
+    position:fixed;z-index:40;left:0;top:0;transform:translateX(-100%);
+    transition:transform .22s ease;box-shadow:var(--shadow);
+  }
+  .sidebar.open{transform:none}
+  .topbar{
+    display:flex;position:sticky;top:0;z-index:30;align-items:center;gap:12px;
+    padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--line);
+  }
+  .topbar .tb-title{font-family:"Noto Serif TC",serif;font-weight:700;font-size:15px}
+  .topbar .tb-prog{flex:1;height:3px;background:var(--surface-2);border-radius:2px;overflow:hidden}
+  .topbar .tb-prog i{display:block;height:100%;width:0;background:var(--gold)}
+  .wrap{padding-block:0 72px}
+  .hero{padding-block:34px 30px;margin-bottom:34px}
+  .fork-q,.flow-foot{padding-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+/* ---------- glossary pills ---------- */
+.gl-wrap{margin:18px 0 24px}
+.gl-hint{font-size:14.5px;color:var(--muted);margin:0 0 9px !important}
+.gl-row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
+details.gl{flex:0 0 auto}
+details.gl[open]{flex-basis:100%}
+details.gl>summary{
+  list-style:none;cursor:pointer;display:inline-flex;align-items:baseline;gap:7px;
+  padding:5px 13px;border:1px solid var(--gold-line);border-radius:999px;
+  background:var(--surface);font-size:15px;font-weight:500;color:var(--ink);
+}
+details.gl>summary::-webkit-details-marker{display:none}
+details.gl>summary .en{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);font-weight:400}
+details.gl>summary:hover,details.gl[open]>summary{background:var(--gold-soft)}
+.gl-body{margin-top:8px;padding:13px 16px;border:1px solid var(--line);border-radius:9px;
+  background:var(--surface);font-size:15.5px;color:var(--ink-2)}
+.gl-body p{margin:0}
+/* ---------- 本場新增元件 ---------- */
+.blank td{height:84px}
+.draft{margin:22px 0 0;padding:10px 14px;border:1px dashed var(--gold);border-radius:7px;font-size:14.5px;color:var(--muted)}
+.pipe{display:flex;align-items:stretch;gap:0;margin:24px 0}
+.pipe .p{flex:1 1 0;min-width:0;padding:14px 8px;border:1px solid var(--line);background:var(--surface);border-radius:9px;text-align:center;position:relative}
+.pipe .p b{display:block;font-family:"Noto Serif TC",serif;font-size:18px}
+.pipe .p span{display:block;font-size:14px;color:var(--muted);line-height:1.6;margin-top:4px}
+.pipe .p.key{border-color:var(--gold);background:var(--gold-soft)}
+.pipe .ar{flex:0 0 26px;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:20px}
+.readers{margin:26px 0;padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.folder{border:2px solid var(--ink);border-radius:9px;padding:14px 16px;background:var(--bg)}
+.folder .t{font-family:"Noto Serif TC",serif;font-weight:700}
+.folder .fs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.folder .fs code{font-size:13px}
+.rd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.rd div{position:relative;text-align:center;border:1px solid var(--line);border-radius:9px;padding:12px 8px;font-size:14.5px;line-height:1.55;color:var(--muted)}
+.rd div::before{content:"";position:absolute;left:50%;top:-29px;height:28px;border-left:2px dashed var(--gold)}
+.rd b{display:block;color:var(--ink);font-size:16px}
+.cap{text-align:center;font-size:14.5px;color:var(--muted);margin-top:14px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:22px 0}
+.duo .b{border:1px solid var(--line);border-radius:9px;padding:14px 16px;background:var(--surface)}
+.duo .b.me{border-color:var(--gold);background:var(--gold-soft)}
+.duo .b h5{margin:0 0 4px;font-family:"Noto Serif TC",serif;font-size:17px}
+.duo .b p{margin:0;font-size:15.5px;color:var(--ink-2);line-height:1.7}
+.ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0;align-items:end}
+.ladder .r{border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:14px 14px}
+.ladder .r:nth-child(1){min-height:120px}.ladder .r:nth-child(2){min-height:160px}.ladder .r:nth-child(3){min-height:200px;border-color:var(--gold);background:var(--gold-soft)}
+.ladder .r b{display:block;font-family:"Noto Serif TC",serif;font-size:17px;line-height:1.4}
+.ladder .r span{display:block;font-size:14.5px;color:var(--muted);line-height:1.6;margin-top:6px}
+.ladder-cap{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:-14px}
+.tree{margin:26px 0;text-align:center}
+.tree .q{display:inline-block;padding:12px 20px;border:2px solid var(--ink);border-radius:999px;font-family:"Noto Serif TC",serif;font-weight:700;font-size:18px;background:var(--surface)}
+.tree .br{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px;text-align:left}
+.tree .br>div{position:relative;border:1px solid var(--line);border-radius:9px;padding:12px 14px;background:var(--surface)}
+.tree .q{position:relative}
+.tree .q::after{content:"";position:absolute;left:50%;margin-left:-1px;top:100%;height:22px;border-left:2px solid var(--gold)}
+.tree .br::before{content:"";position:absolute;left:calc((100% - 24px)/6);right:calc((100% - 24px)/6);top:-20px;border-top:2px solid var(--gold)}
+.tree .br>div::before{content:"";position:absolute;left:50%;margin-left:-1px;top:-20px;height:19px;border-left:2px solid var(--gold)}
+.tree-cap{font-size:15px;color:var(--muted);margin-bottom:12px}
+.tree .br>div.me{border-color:var(--gold);background:var(--gold-soft)}
+.tree .br i{display:block;font-style:normal;font-size:13px;color:var(--muted);font-family:"JetBrains Mono",monospace}
+.tree .br b{display:block;font-size:16px;margin-top:2px}
+.case-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center;margin:20px 0}
+.case-head figure{margin:0}
+.case-head p{margin:0 !important}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:18px 0}
+.skills div{border:1px solid var(--line);border-radius:9px;padding:12px 14px;background:var(--surface);font-size:15px;line-height:1.6;color:var(--ink-2)}
+.skills div.live{border-color:var(--gold);background:var(--gold-soft)}
+.skills code{display:inline-block;margin-bottom:4px}
+.skills em{font-style:normal;font-size:12.5px;color:var(--accent-text);font-family:"JetBrains Mono",monospace;margin-left:6px}
+.ask{font-family:"Noto Serif TC",serif;font-size:24px;font-weight:700;margin:34px 0 0;line-height:1.5}
+@media (max-width:640px){
+  .pipe{flex-direction:column}
+  .pipe .p{flex:none;width:100%}
+  .pipe .ar{flex:none;width:26px;height:26px;margin:0 auto;transform:rotate(90deg)}
+  .ladder,.tree .br,.rd,.case-head{grid-template-columns:minmax(0,1fr)}
+  .ladder .r{min-height:0 !important}.ladder-cap{display:none}
+  .tree .br::before,.tree .br>div::before,.tree .q::after,.rd div::before{display:none}
+  .tree .q{border-radius:14px}.tree .br{margin-top:14px}
+  .rd{margin-top:14px}
+}
+
+/* ---------- 側欄收合 ---------- */
+.side-head{position:relative}
+.side-close{position:absolute;top:18px;right:12px;padding:2px 10px;font-size:16px;line-height:1.5}
+.side-open{display:none;position:fixed;left:14px;top:14px;z-index:35;background:var(--surface)}
+@media (min-width:901px){
+  .side-off .sidebar{display:none}
+  .side-off .side-open{display:block}
+}
+/* ---------- 可點的階段 ---------- */
+.stages{margin:0 0 24px}
+.stages .pipe{margin:0}
+button.p{font:inherit;color:inherit;cursor:pointer;line-height:1.7}
+button.p:hover{border-color:var(--gold)}
+button.p:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.pipe button.p[aria-selected="true"]{border-color:var(--gold);background:var(--c-me)}
+.stage-panel{margin-top:12px;padding:14px 18px;border:1px solid var(--gold-line);border-radius:9px;background:var(--surface);font-size:16.5px}
+.stage-panel[hidden]{display:none}
+.stage-panel p{margin:0}.stage-panel p+p{margin-top:6px;color:var(--ink-2)}
+/* ---------- 提示詞複製框 ---------- */
+.copybox{margin:14px 0;border:1px solid var(--line-strong);border-radius:9px;overflow:hidden;background:var(--bg)}
+.cb-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.copybox .copy{padding:3px 12px;flex:none}
+.copybox pre{margin:0;padding:13px 16px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:"JetBrains Mono","Noto Sans TC",monospace;font-size:14px;line-height:1.8;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.stats div{border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:14px 10px;text-align:center;font-size:15px;color:var(--muted)}
+.stats b{display:block;font-family:"Noto Serif TC",serif;font-size:26px;line-height:1.4;color:var(--ink)}
+.table-wrap td:first-child{min-width:5em}
+.src-line{font-size:14.5px;color:var(--muted)}
+figcaption a{color:inherit}
+@media (max-width:640px){.stats b{font-size:20px}}
+@media print{.sidebar,.side-open,.topbar{display:none!important}}
+</style>
+
+<div class="topbar">
+  <button class="btn" id="navBtn" aria-label="開啟章節目錄">☰ 目錄</button>
+  <span class="tb-title">Obsidian 入門</span>
+  <span class="tb-prog"><i id="tbFill"></i></span>
+</div>
+
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+  <div class="side-head">
+    <button class="btn side-close" id="sideClose" aria-label="收合側邊欄" title="收合側邊欄">«</button>
+    <div class="t">Obsidian 入門<br>讓 AI 讀懂你的筆記</div>
+    <div class="s">佳臨 · 分享教材</div>
+    <div class="bar"></div>
+  </div>
+  <div class="progress">
+    <div class="progress-label"><span>閱讀進度</span><span id="pctText">0%</span></div>
+    <div class="progress-track"><div class="progress-fill" id="pctFill"></div></div>
+  </div>
+  <nav class="toc" id="toc">
+    <div class="toc-part">開場</div>
+    <a href="#top"><span class="n">00</span><span>關於我、這堂課要做什麼</span></a>
+    <div class="toc-part">第一部 · 筆記與工具</div>
+    <a href="#s1"><span class="n">01</span><span>為什麼要自己寫筆記</span></a>
+    <a href="#s2"><span class="n">02</span><span>Obsidian 是什麼</span></a>
+    <a href="#s3"><span class="n">03</span><span>把 AI 接上 Obsidian</span></a>
+    <div class="toc-part">第二部 · 三個案例</div>
+    <a href="#s4"><span class="n">04</span><span>日常主要 vault</span></a>
+    <a href="#s5"><span class="n">05</span><span>魔獸遊記《說與火聽》</span></a>
+    <a href="#s6"><span class="n">06</span><span>iPAS AI 應用規劃師</span></a>
+    <div class="toc-part">第三部 · 同步與安全</div>
+    <a href="#s7"><span class="n">07</span><span>同步、備份與三層防線</span></a>
+    <div class="toc-part">結尾</div>
+    <a href="#s8"><span class="n">08</span><span>大腦不外包</span></a>
+    <a href="#s9"><span class="n">09</span><span>下課後可以先做的事</span></a>
+    <a href="#s10"><span class="n">10</span><span>延伸閱讀</span></a>
+  </nav>
+  <div class="sidebar-foot">
+    <button class="btn" id="themeBtn">◐ 深／淺色</button>
+    <button class="btn" id="expandBtn">展開全部細節</button>
+  </div>
+</aside>
+
+<main class="main">
+<button class="btn side-open" id="sideOpen" aria-label="展開側邊欄" title="展開側邊欄">☰ 目錄</button>
+<div class="wrap">
+
+<header class="hero" id="top">
+  <figure class="hero-art">
+    <img class="hero-dark" src="/assets/talks/obsidian-ai-2026/figs/hero-dark.webp" alt="插圖：深夜書桌前，一位男生在台燈下親手寫筆記，旁邊的資料夾發出金光，筆記卡片飛起來連成線，小機器人在一旁讀卡片">
+    <img class="hero-light" src="/assets/talks/obsidian-ai-2026/figs/hero-light.webp" alt="插圖：白天窗邊，一位女生在書桌前親手寫筆記，資料夾裡的卡片飛起來連成網，一盞像檯燈的 AI 在讀那些卡片">
+  </figure>
+  <div class="kicker">AI 分享</div>
+  <h1>Obsidian 入門：讓 AI 讀懂你的筆記</h1>
+  <p class="lede">筆記放在自己的資料夾，AI 才讀得懂你；但大腦不外包。</p>
+  <div class="hero-meta">
+    <span>分享人 <b>Jaylin 佳臨</b></span>
+    <span>時間 <b>120 分鐘（含 QA）</b></span>
+  </div>
+  <div class="rule-gold"></div>
+</header>
+
+<section class="sec" style="padding-top:0">
+  <div class="sec-head"><h2>關於我</h2></div>
+  <p><strong>佳臨｜製造業 × AI 實作者</strong><br>生產管理 10 年以上｜iPAS AI 應用規劃師中級</p>
+  <p>我不是工程師。我把自己的經驗寫進筆記，再讓 AI 來讀。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>日常</th><th>寫作</th><th>備考</th></tr></thead>
+    <tbody>
+      <tr><td>日記自己寫，AI 負責整理、歸檔、搜尋</td><td>把遊玩過程交給 AI 寫成連載《說與火聽》，自己審稿</td><td>用 Obsidian 加 AI 出題、批改，考過 iPAS 中級</td></tr>
+    </tbody>
+  </table></div>
+  <p>部落格：<a href="https://vocus.cc/salon/KBPclub" target="_blank" rel="noopener">快半拍成長日誌</a></p>
+</section>
+
+<section class="sec" id="s0">
+  <div class="sec-head"><span class="sec-num">00</span><h2>這堂課要做什麼</h2></div>
+  <p>這堂課兩個小時，只看示範，不帶安裝。適合已經用過一陣子 AI、想讓它更懂自己的人。</p>
+  <div class="note"><p>課程結束後，希望你帶走的不只是照著做的架構，而是一個念頭：<mark>我可以開始把自己的經驗存起來，讓 AI 有效利用。</mark></p></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>段落</th><th>時間</th></tr></thead>
+    <tbody>
+      <tr><td>開場</td><td>5 分鐘</td></tr>
+      <tr><td>為什麼要自己寫筆記</td><td>10 分鐘</td></tr>
+      <tr><td>Obsidian 是什麼</td><td>20 分鐘</td></tr>
+      <tr><td>把 AI 接上 Obsidian</td><td>10 分鐘</td></tr>
+      <tr><td>三個案例</td><td>40 分鐘</td></tr>
+      <tr><td>同步、備份與安全</td><td>15 分鐘</td></tr>
+      <tr><td>大腦不外包</td><td>10 分鐘</td></tr>
+      <tr><td>QA</td><td>10 分鐘</td></tr>
+    </tbody>
+  </table></div>
+  <h3>課前準備</h3>
+  <p>課程必備工具：安裝 Obsidian 與任何一款 AI Agent 工具。</p>
+  <div class="cards">
+    <details class="card"><summary><span class="card-tag">安裝</span>安裝 Obsidian 和 AI 工具</summary><div class="card-body">
+      <p><strong>Obsidian</strong></p>
+      <ul class="list"><li>到官網 <a href="https://obsidian.md" target="_blank" rel="noopener">obsidian.md</a> 下載，Windows、Mac 都有，免費。</li><li>打開後選「建立新的 vault」，挑一個資料夾。</li></ul>
+      <p><strong>AI Agent 工具，選一款就好</strong></p>
+      <ul class="list"><li><strong>Claude Cowork</strong>：在 Claude 桌面版裡，到 <a href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a> 下載。需要付費方案。</li><li><strong>Codex</strong>：到 <a href="https://openai.com/codex/" target="_blank" rel="noopener">openai.com/codex</a> 下載桌面 app，Windows、Mac 都有，用 ChatGPT 帳號登入。付費方案都有，免費版有使用上限。</li><li><strong>Google Antigravity</strong>：到 <a href="https://antigravity.google/download" target="_blank" rel="noopener">antigravity.google</a> 下載桌面 app，Windows、Mac 都有，用 Google 帳號登入，個人有免費方案。它的命令列版叫 <code>agy</code>。</li></ul>
+      <p>當然，Claude Code 或者 Codex CLI 也可以！</p>
+      <p>裝好以後，讓 AI 打開你的 vault 資料夾。</p>
+    </div></details>
+  </div>
+</section>
+
+<div class="part-break"><span class="p-n">PART 01</span><h2>筆記與工具</h2></div>
+
+<section class="sec" id="s1">
+  <div class="sec-head"><span class="sec-num">01</span><h2>為什麼要自己寫筆記</h2></div>
+  <p class="dek">AI 放大的是明確的目的；目的模糊時，它放大的是焦慮</p>
+  <p>很多人訂了 AI，卻不知道拿它做什麼。<mark>第一步是先想清楚「我想完成什麼」</mark>，再把自己的經驗集中在同一個地方。</p>
+
+  <div class="flow-cap">知識管理的四個階段：點每一格看例子</div>
+  <div class="stages" id="stages">
+    <div class="pipe" role="tablist" aria-label="知識管理的四個階段">
+      <button class="p" role="tab" id="st1" aria-controls="sp1" aria-selected="true"><b>抓取</b><span>收進來</span></button><div class="ar">→</div>
+      <button class="p" role="tab" id="st2" aria-controls="sp2" aria-selected="false" tabindex="-1"><b>組織</b><span>放對地方</span></button><div class="ar">→</div>
+      <button class="p" role="tab" id="st3" aria-controls="sp3" aria-selected="false" tabindex="-1"><b>提煉</b><span>寫成自己的話</span></button><div class="ar">→</div>
+      <button class="p" role="tab" id="st4" aria-controls="sp4" aria-selected="false" tabindex="-1"><b>應用</b><span>拿來用</span></button>
+    </div>
+    <div class="stage-panel" role="tabpanel" id="sp1" aria-labelledby="st1"><p><strong>先收到同一個地方，不急著整理。</strong></p><p>例子：滑到一篇談習慣的文章，覺得有用，先存進收件匣。</p></div>
+    <div class="stage-panel" role="tabpanel" id="sp2" aria-labelledby="st2" hidden><p><strong>分類、加標籤，讓自己和 AI 之後都找得到。</strong></p><p>例子：這篇文章歸到「文章」資料夾，標上「習慣」，再連到讀過的《原子習慣》。</p></div>
+    <div class="stage-panel" role="tabpanel" id="sp3" aria-labelledby="st3" hidden><p><strong>留下對自己有用的重點，用自己的話寫。</strong></p><p>例子：整篇文章只寫下一句「把書放在咖啡機旁邊，比設鬧鐘有用」。</p></div>
+    <div class="stage-panel" role="tabpanel" id="sp4" aria-labelledby="st4" hidden><p><strong>拿來做決定、解決問題，或寫成作品。</strong></p><p>例子：照這句話安排一個 21 天晨讀實驗，結束後寫成一篇心得。</p></div>
+  </div>
+  <div class="quote">「終點是應用 (產出)，不應止於收藏。」</div>
+
+  <figure><img src="/assets/talks/obsidian-ai-2026/figs/future.webp" width="1500" height="844" loading="lazy" decoding="async" alt="資訊圖：筆記是為了增援未來的自己，左邊是過去的知識，右邊是 AI 整理，中間是回到自己"></figure>
+
+  <h3>兩種筆記，交給不同的人</h3>
+  <div class="duo">
+    <div class="b"><h5>外部資料庫</h5><p>文章、影片、貼文。可以交給 AI 代管。</p></div>
+    <div class="b me"><h5>第二大腦</h5><p>決策脈絡、執行記錄、經驗反思。必須自己整理。</p></div>
+  </div>
+  <p class="dek">區分來自電腦玩物站長 Esor</p>
+
+  <div class="cards">
+    <details class="card"><summary><span class="card-tag">目的</span>為什麼要用自己的話寫</summary><div class="card-body">
+      <p>「筆記最重要、最根本的目的就是：『拿來用』，如果不能為自己所用，就不需要記錄。」──《筆記的方法》，劉少楠、劉白光</p>
+      <p><strong>有目的的知識管理，以我為主，不要漫無目的的紀錄。</strong></p>
+      <p>存一篇筆記之前，先問自己：我為什麼要記？之後會用在哪裡？答不出來的，先不存也沒關係，真的需要時再查就好。</p>
+    </div></details>
+    <details class="card"><summary><span class="card-tag">理論</span>必要難度：費力一點，記得比較久</summary><div class="card-body">
+      <p>「必要難度理論」（Desirable Difficulties）由心理學家 Robert Bjork 在 1994 年提出：學習時遇到適度的困難，記憶反而留得比較久。</p>
+      <p>「想要越完整連接，就越費時，但未來也就越容易提取。」</p>
+      <p><strong>為什麼我要引用這句話？</strong>因為筆記要經過自己的大腦，例如用自己的話寫一段。只要多這一點點難度，這個概念、這段經驗就會在腦中留得比較久。</p>
+    </div></details>
+    <details class="card"><summary><span class="card-tag">轉變</span>筆記多了一個讀者</summary><div class="card-body">
+      <p>過去的筆記是寫給自己看，現在的筆記同時也是寫給 AI 看，但最終服務的對象仍然是自己。</p>
+    </div></details>
+  </div>
+
+  <h3>為什麼不交給 AI 記就好？</h3>
+  <figure><img src="/assets/talks/obsidian-ai-2026/figs/recall.webp" width="1500" height="1000" loading="lazy" decoding="async" alt="圖解：左邊的人想起自己記得有個概念，右邊的機器人從卡片櫃把那張卡片找出來"></figure>
+  <p>AI 不會自動幫你調出相關的筆記，除非知識庫和架構設定得很好。我自己用的時候，常常是我先想到：「哎，我記得以前有個概念可以用，你幫我調出來。」</p>
+  <p>我們不是時時刻刻都連著 AI，<mark>自己大腦裡的連結也要接得起來</mark>。</p>
+
+  <h3>寫久了，筆記會產生複利</h3>
+  <p>每天記錄的工作與學習，就像持續投入的本金；當筆記彼此連結、產生洞察時，便開始產生複利。回顧時長出的新想法，又會成為下一次思考的墊腳石。</p>
+  <figure><img src="/assets/talks/obsidian-ai-2026/figs/tree.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="資訊圖：知識複利，日記、復盤、閱讀、工作四條根系長成一棵樹"></figure>
+  <p class="src-line">延伸閱讀：<a href="https://vocus.cc/article/666e55f7fd897800018fcf60" target="_blank" rel="noopener">《筆記的方法》筆記，是增援未來的自己</a>｜<a href="https://vocus.cc/article/6a1fcbcefd897800012eb2f8" target="_blank" rel="noopener">再讀《筆記的方法》換了工具，多了 AI，筆記這件事還是以我為主</a></p>
+</section>
+
+<section class="sec" id="s2">
+  <div class="sec-head"><span class="sec-num">02</span><h2>Obsidian 是什麼</h2></div>
+  <p class="dek">筆記就是你電腦裡的純文字檔</p>
+
+  <div class="readers" role="img" aria-label="同一個資料夾，檔案總管、Obsidian、AI 三種方式都能讀">
+    <div class="folder"><span class="t">vault ＝ 電腦上的一個資料夾</span>
+      <div class="fs"><code>日記.md</code><code>讀書筆記.md</code><code>卡片.md</code><code>.obsidian/</code></div>
+    </div>
+    <div class="rd">
+      <div><b>檔案總管</b>一般檔案</div>
+      <div><b>Obsidian</b>筆記與連結</div>
+      <div><b>AI</b>直接讀寫</div>
+    </div>
+    <div class="cap"><mark>同一份檔案，三種方式都打得開</mark></div>
+  </div>
+
+  <div class="gl-wrap">
+    <p class="gl-hint">名詞小膠囊：點開看解釋</p>
+    <div class="gl-row">
+      <details class="gl"><summary>儲存庫<span class="en">vault</span></summary><div class="gl-body"><p>像一個書櫃，Obsidian 只是你看書時戴的眼鏡，拿掉眼鏡，書還在。vault 其實就是電腦上一個普通的資料夾。</p></div></details>
+      <details class="gl"><summary>Markdown</summary><div class="gl-body"><p>像手寫筆記上的記號，標題前面打 <code>#</code>，重點兩邊加 <code>**</code>。用什麼軟體打開，記號都還在，換誰看都看得懂。</p></div></details>
+    </div>
+  </div>
+
+  <h3>所以它特別適合和 AI 協作</h3>
+  <ol class="list">
+    <li>任何能讀寫檔案的 AI 都能直接讀，<strong>不用匯出</strong></li>
+    <li>不綁在某一家服務，<strong>換一家 AI 也讀得到</strong></li>
+    <li>連結也是純文字，AI 看得懂也寫得出來</li>
+  </ol>
+  <p><mark>筆記放在自己的資料夾裡，AI 才能成為你的助手，而不是某個平台的訪客。</mark></p>
+
+  <div class="note"><span class="t">現場示範</span>
+    <p>① 同一個資料夾，用檔案總管、Obsidian、AI 各開一次。</p>
+    <p>② 同一個問題，問讀過筆記的 AI 和一般聊天機器人，比較答案。</p>
+    <p>③ 請讀過筆記的 AI 附上檔名和原文，找不到就說不知道；再打開那篇筆記，核對它有沒有說錯。</p>
+  </div>
+
+  <div class="cards">
+    <details class="card"><summary><span class="card-tag">官方</span>vault 裡有什麼</summary><div class="card-body">
+      <p>筆記是 Markdown 格式的純文字檔。vault 就是一個資料夾，包含子資料夾；根目錄的 <code>.obsidian</code> 放設定，例如快捷鍵和主題。用別的編輯器改檔案，Obsidian 會自動跟上。</p>
+    </div></details>
+    <details class="card"><summary><span class="card-tag">插件</span>三個入門插件，加一個給愛畫圖的人</summary><div class="card-body">
+      <p><strong>Dataview</strong>：把筆記裡的資料彙整成清單或表格。不用會語法，叫 AI 幫你寫。案例一會示範</p>
+      <figure><img src="/assets/talks/obsidian-ai-2026/figs/p-dv.webp" width="1369" height="560" loading="lazy" decoding="async" alt="Dataview 官方畫面：自動把遊戲筆記排成表格，列出名稱、時間、評分"><figcaption>圖片來源：<a href="https://github.com/blacksmithgu/obsidian-dataview" target="_blank" rel="noopener">Dataview 插件官方頁面</a></figcaption></figure>
+      <p><strong>Editing Toolbar</strong>：類似 Word 的工具列，給還不熟 Markdown 的人</p>
+      <figure><img src="/assets/talks/obsidian-ai-2026/figs/p-et.webp" width="1090" height="493" loading="lazy" decoding="async" alt="Editing Toolbar 官方畫面：筆記上方多一排像 Word 的格式按鈕"><figcaption>圖片來源：<a href="https://github.com/PKM-er/obsidian-editing-toolbar" target="_blank" rel="noopener">Editing Toolbar 插件官方頁面</a></figcaption></figure>
+      <p><strong>Calendar</strong>：用月曆看每日筆記（原作 2021 年後就沒有發布新版，社群另有分支版 Calendar Reborn）</p>
+      <figure><img src="/assets/talks/obsidian-ai-2026/figs/p-cal.webp" width="1500" height="716" loading="lazy" decoding="async" alt="Calendar 官方畫面：右側月曆，點日期就打開當天日記"><figcaption>圖片來源：<a href="https://github.com/liamcain/obsidian-calendar-plugin" target="_blank" rel="noopener">Calendar 插件官方頁面</a></figcaption></figure>
+      <p><strong>Excalidraw</strong>：給喜歡用白板畫圖思考的人，直接在 Obsidian 裡畫。我自己沒有在用，純推薦</p>
+      <figure><img src="/assets/talks/obsidian-ai-2026/figs/excalidraw.webp" width="1500" height="890" loading="lazy" decoding="async" alt="Excalidraw 插件官方畫面：在 Obsidian 裡用白板畫心智圖"><figcaption>圖片來源：<a href="https://github.com/zsviczian/obsidian-excalidraw-plugin" target="_blank" rel="noopener">Excalidraw 插件官方頁面</a>｜白板工具官網：<a href="https://excalidraw.com" target="_blank" rel="noopener">excalidraw.com</a></figcaption></figure>
+    </div></details>
+  </div>
+</section>
+
+<section class="sec" id="s3">
+  <div class="sec-head"><span class="sec-num">03</span><h2>把 AI 接上 Obsidian</h2></div>
+  <p class="dek">AI 工具不限，Claude Cowork、Codex、Antigravity 都可以</p>
+  <h3>聊天 AI 和 AI Agent 差在哪？</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>聊天 AI</th><th>AI Agent</th></tr></thead>
+    <tbody>
+      <tr><td>你給它</td><td>一個問題</td><td>一個目標</td></tr>
+      <tr><td>它做的事</td><td>回答你</td><td>自己分步驟、用工具，做完再檢查結果</td></tr>
+      <tr><td>你的背景</td><td>常常要重新解釋</td><td>直接讀你的筆記</td></tr>
+      <tr><td>誰動手</td><td>AI 出主意，你複製貼上、建檔案</td><td>AI 建檔案、搬檔案，你確認結果</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><p><mark>我們要的是人工智慧，不是工人智慧。</mark></p><p>不是 AI 在旁邊說，我們手動搬運、建檔案。</p></div>
+  <p>AI Agent 就是把大語言模型（LLM）這顆聰明的大腦，裝上五官（感知）、四肢（行動）、記憶（長期狀態）。放到今天的主題，<mark>Obsidian 就是那份記憶</mark>。</p>
+  <figure><img src="/assets/talks/obsidian-ai-2026/figs/agent.webp" width="1024" height="890" loading="lazy" decoding="async" alt="圖解：LLM 只有大腦，被動回答問題；AI Agent 有五官四肢，會感知環境、制定策略、執行任務、持續迭代"></figure>
+  <p class="src-line">延伸閱讀：<a href="https://vocus.cc/article/6922b46efd897800014233ac" target="_blank" rel="noopener">Google AI Agent 五日密集課程 學習心得</a></p>
+
+  <h3>官方連接器</h3>
+  <p>官方在 2026 年 11 月推出連接器，<mark>內容是一組 Skills，其中一個教 AI 使用 Obsidian 的 CLI</mark>；市面上的 Obsidian MCP 都是第三方做的。</p>
+
+  <div class="gl-wrap">
+    <p class="gl-hint">名詞小膠囊：點開看解釋</p>
+    <div class="gl-row">
+      <details class="gl"><summary>MCP<span class="en">Model Context Protocol</span></summary><div class="gl-body"><p>像 USB 這種統一的接頭規格，軟體做好這個接頭，各家 AI 都插得上。Obsidian 官方沒有做，市面上的都是別人做的轉接頭。</p></div></details>
+      <details class="gl"><summary>Skills</summary><div class="gl-body"><p>像交給新人的 SOP，寫清楚一件事怎麼做、要注意什麼。AI 照著做，就不會憑印象亂寫格式。</p></div></details>
+      <details class="gl"><summary>命令列介面<span class="en">CLI</span></summary><div class="gl-body"><p>像電視遙控器，不用走到電視前面按按鈕。AI 沒有手可以點滑鼠，CLI 就是給它的遙控器。</p></div></details>
+    </div>
+  </div>
+
+  <h3>三種接法</h3>
+  <p>從左到右，AI 能做的事越多，風險也越大。</p>
+  <figure><img src="/assets/talks/obsidian-ai-2026/figs/ways.webp" width="1500" height="1000" loading="lazy" decoding="async" alt="圖解：AI 接上 Obsidian 的三種方式。直接讀寫資料夾；加上官方 Skills 說明書；再加上官方 CLI 遙控器"></figure>
+
+  <div class="cards">
+    <details class="card"><summary><span class="card-tag">1</span>直接讓 AI 讀寫資料夾</summary><div class="card-body">
+      <p>選好資料夾就能開始，剛入門用這個就夠。</p>
+      <p><strong>要注意</strong>：格式憑印象寫容易錯；改檔名後，其他筆記連過來的連結會斷；刪掉的檔案不進 Obsidian 的垃圾桶。</p>
+    </div></details>
+    <details class="card"><summary><span class="card-tag">2</span>加上官方 Skills：有裝沒裝差在哪？</summary><div class="card-body">
+      <p>不裝也能寫。Obsidian 用的是一般的 Markdown，標題、清單、表格，AI 本來就會。</p>
+      <p>差別在 Obsidian 另外加了一些自己的寫法，AI 沒看過說明書時比較容易寫錯：</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Obsidian 的寫法</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td><code>[[筆記名稱]]</code></td><td>連到另一篇筆記</td></tr>
+          <tr><td><code>![[筆記名稱]]</code></td><td>把另一篇筆記或圖片直接顯示在這裡</td></tr>
+          <tr><td><code>&gt; [!note]</code></td><td>有顏色的標註區塊</td></tr>
+          <tr><td><code>==重點==</code></td><td>螢光筆</td></tr>
+          <tr><td><code>.base</code>、<code>.canvas</code> 檔</td><td>資料表檢視、白板，有自己的檔案格式</td></tr>
+        </tbody>
+      </table></div>
+      <p>只寫一般筆記，可以先不裝。要請 AI 做資料表或白板，再裝就好。Skills 只是說明書，不會多給 AI 任何權限。</p>
+    </div></details>
+    <details class="card"><summary><span class="card-tag">3</span>加上官方 CLI：讓 AI 操作 Obsidian</summary><div class="card-body">
+      <p>你平常用滑鼠點的功能，CLI 讓 AI 用一行文字做到：</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>你平常做的事</th><th>AI 下的指令</th></tr></thead>
+        <tbody>
+          <tr><td>搜尋「晨讀」</td><td><code>obsidian search query="晨讀"</code></td></tr>
+          <tr><td>在今天的日記加一行</td><td><code>obsidian daily:append content="- [ ] 買咖啡豆"</code></td></tr>
+          <tr><td>幫筆記改名</td><td><code>obsidian rename file="舊名" name="新名"</code></td></tr>
+          <tr><td>刪除筆記（進垃圾桶）</td><td><code>obsidian delete file="筆記名稱"</code></td></tr>
+        </tbody>
+      </table></div>
+      <p>這些指令你不用背，平常用中文跟 AI 說就好。</p>
+      <p><strong>最有感的是改檔名</strong>：AI 直接改檔案，其他筆記裡的連結會斷；透過 CLI 改，Obsidian 會把連結一起更新。</p>
+      <p><strong>怎麼開</strong>：Obsidian 設定 → 一般 → 命令列介面，打開就好。使用時 Obsidian 要開著。</p>
+      <p><strong>要注意</strong>：能做的事和你一樣多，包括永久刪除、裝外掛。</p>
+      <p><strong>我需要開 CLI 嗎？</strong>不開也能用，AI 照樣能讀寫筆記。想讓 AI 幫你改檔名、連結跟著更新，再打開就好。</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>你用的工具</th><th>CLI 用得到嗎</th></tr></thead>
+        <tbody>
+          <tr><td>在自己電腦上執行指令的 AI，例如 Claude Code、Codex、Antigravity</td><td>可以，看需要再開</td></tr>
+          <tr><td>Claude Cowork</td><td>用不到，指令在雲端執行，碰不到你電腦上的 Obsidian</td></tr>
+        </tbody>
+      </table></div>
+      <p>CLI 是 Obsidian 內建的功能，不用另外下載。</p>
+    </div></details>
+  </div>
+
+  <div class="note"><span class="t">現場示範</span>
+    <p>請 AI 用 CLI 幫一篇卡片改檔名，再回 Obsidian 看：其他筆記裡連到它的連結，有沒有跟著改。</p>
+  </div>
+
+  <div class="note"><span class="t">隱私</span><p>如果用的是雲端模型，AI 讀過的筆記會變成對話內容，送到服務商那邊處理。如果工作和私人筆記混在同一個 vault，接上 AI 之前要先想清楚，哪些東西不能送出去。</p></div>
+</section>
+
+<div class="part-break"><span class="p-n">PART 02</span><h2>三個案例</h2></div>
+
+<section class="sec" style="padding-top:0">
+  <p>三個 vault，AI 參與的程度都不同。<mark>AI 參與程度，主要看我的使用方法與目的。</mark></p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>案例</th><th>目的</th><th>AI 做</th><th>我做</th></tr></thead>
+    <tbody>
+      <tr><td>日常主要 vault</td><td>累積自己的經驗</td><td>整理、歸檔、搜尋、起草進待確認區</td><td>每日筆記一定自己寫；課程、讀書筆記習慣自己寫</td></tr>
+      <tr><td>魔獸遊記《說與火聽》</td><td>實驗 AI 寫小說</td><td>撰稿、維護知識庫、發布</td><td>實際去玩、審稿、做決定</td></tr>
+      <tr><td>iPAS AI 備考</td><td>通過考試</td><td>摘要、建筆記、出題、批改</td><td>讀懂、記住，由考試驗收</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="sec" id="s4">
+  <div class="sec-head"><span class="sec-num">04</span><h2>案例一：日常主要 vault</h2></div>
+  <p class="dek">重點是，要用的時候找得到</p>
+  <p>我從 2025 年 12 月 2 日寫下第一篇 Obsidian 日記。到 2026 年 12 月 24 日，累積了：</p>
+  <div class="stats">
+    <div><b>388</b>篇日記</div>
+    <div><b>55</b>篇週記</div>
+    <div><b>約 15 萬</b>字日記</div>
+  </div>
+
+  <h3>兩條主線</h3>
+  <figure><img src="/assets/talks/obsidian-ai-2026/figs/lines.webp" width="1500" height="1000" loading="lazy" decoding="async" alt="圖解：日記長出經驗卡片，外部資源長出重點卡片，兩條主線最後都走到自己寫的永久卡片"></figure>
+  <ul class="list">
+    <li><strong>從日記出發</strong>：日記一定自己寫。每週、每季覆盤時，挑出經驗卡片；常出現的人，整理成人物卡片</li>
+    <li><strong>從外部資源出發</strong>：文章、影片、逐字稿（Source），讀過之後留下重點（Card）</li>
+  </ul>
+  <p>兩條主線最後都走到永久卡片（Permanent）。<mark>AI 幫忙整理前面的材料，最後的觀點由我自己寫。</mark></p>
+  <p class="src-line">延伸閱讀：<a href="https://vocus.cc/article/69cfcf30fd897800018b9e1b" target="_blank" rel="noopener">從「記錄」到「洞察」：用 AI 解鎖 Obsidian 日記的真正價值</a></p>
+
+  <h3>現場示範一：從一篇網頁文章，走到一個觀點</h3>
+  <p class="dek">示範 vault 裡的人物和日記是虛構的，文章來自我的收藏</p>
+  <div class="flow">
+    <div class="steps">
+      <div class="step me"><div class="step-num">我</div><div class="step-c"><div class="step-t">看到網頁文章，用瀏覽器插件存進 Inbox</div><div class="step-d">插件是官方免費的 <a href="https://obsidian.md/clipper" target="_blank" rel="noopener">Obsidian Web Clipper</a>。存之前，先寫一句「我為什麼要存」</div></div></div>
+      <div class="step"><div class="step-num">AI</div><div class="step-c"><div class="step-t">整理歸檔</div><div class="step-d"><code>ob-organize</code> 讀規則檔，先提計畫：放哪個資料夾、補哪些欄位、連到哪篇</div></div></div>
+      <div class="step me"><div class="step-num">我</div><div class="step-c"><div class="step-t">確認計畫，AI 才搬檔</div><div class="step-d">不確定的，AI 要先問</div></div></div>
+      <div class="step"><div class="step-num">AI</div><div class="step-c"><div class="step-t">收集幾篇之後，發芽找觀點</div><div class="step-d"><code>ob-sprout</code> 把幾篇文章放在一起讀，找出共同的觀點，再連到以前的筆記</div></div></div>
+      <div class="step me"><div class="step-num">我</div><div class="step-c"><div class="step-t"><mark>挑一個有感覺的，用自己的話寫成卡片</mark></div></div></div>
+    </div>
+  </div>
+
+  <h3>現場示範二：用 YAML 做一個儀表板</h3>
+  <p><strong>YAML 是筆記最上面的資料卡</strong>，用兩行 <code>---</code> 包起來，一行填一個欄位。Obsidian 裡叫「屬性」，用滑鼠就能填。</p>
+  <div class="copybox"><div class="cb-head"><span>筆記最上面長這樣</span></div><pre>---
+type: project
+status: active
+created: 2026-12-07
+summary: 用兩分鐘起步與習慣堆疊，養成每天晨讀
+---</pre></div>
+  <p>人看內文，AI 和 Dataview 先看這張卡。<mark>欄位填得一致，幾百篇筆記就能自動排成一張表。</mark></p>
+  <div class="copybox"><div class="cb-head"><span>跟 AI 這樣說</span><button class="btn copy" type="button">複製</button></div><pre>幫我新增一篇「進行中的專案」筆記，用 Dataview 列出「1. Project」資料夾裡 status 是 active 的專案，顯示專案名稱、開始日期、一句話說明。
+直接建好筆記，不用給我語法。</pre></div>
+  <div class="flow-cap">AI 建好筆記，打開就是表格</div>
+  <div class="table-wrap" style="margin-top:0"><table>
+    <thead><tr><th>專案</th><th>開始</th><th>在做什麼</th></tr></thead>
+    <tbody><tr><td>21 天晨讀實驗</td><td style="white-space:nowrap">2026-12-07</td><td>用兩分鐘起步與習慣堆疊，養成每天晨讀</td></tr></tbody>
+  </table></div>
+  <p>把 <code>status</code> 改成 <code>done</code>，它就會從表格消失。</p>
+
+  <h3>我的例子：笛子學習儀表板</h3>
+  <p>練完笛子，我在當天的日記寫兩行：</p>
+  <div class="copybox"><div class="cb-head"><span>每日筆記</span></div><pre>- DiziTime:: 90
+- LearnDizi:: 整晚都是練《邊疆舞曲》</pre></div>
+  <p>一個記分鐘，一個記心得。Dataview 從所有日記把這兩個欄位撈出來，變成一頁儀表板：</p>
+  <div class="stats">
+    <div><b>6.2 小時</b>本月</div>
+    <div><b>122 小時</b>今年</div>
+    <div><b>219 小時</b>累計</div>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>日期</th><th>分鐘</th><th>心得</th></tr></thead>
+    <tbody>
+      <tr><td style="white-space:nowrap">12-23</td><td>90</td><td>上完《鹿谷山上採茶忙》，接著上《姑蘇行》前段</td></tr>
+      <tr><td style="white-space:nowrap">12-22</td><td>90</td><td>整晚都是練《邊疆舞曲》</td></tr>
+      <tr><td style="white-space:nowrap">12-18</td><td>15</td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p class="src-line">數字統計到 2026 年 12 月 24 日</p>
+  <div class="copybox"><div class="cb-head"><span>換成你的學習紀錄，跟 AI 這樣說</span><button class="btn copy" type="button">複製</button></div><pre>幫我新增一篇「學習儀表板」筆記，用 Dataview 讀日記裡的「閱讀」和「LearnAI」兩個欄位：
+1. 最上面統計：這個月有幾天閱讀、幾天學 AI。寫「沒讀」的不算
+2. 下面列出最近 30 天的紀錄，新的排在上面
+直接建好筆記，不用給我語法。</pre></div>
+  <div class="cards">
+    <details class="card"><summary><span class="card-tag">差別</span>YAML 和兩個冒號，什麼時候用哪個？</summary><div class="card-body">
+      <ul class="list">
+        <li><strong>YAML</strong>：描述整篇筆記，例如類型、狀態、日期。Obsidian 本來就支援</li>
+        <li><strong>兩個冒號</strong>（<code>欄位:: 內容</code>）：寫在內文裡，適合日記隨手記。這是 Dataview 的寫法，沒裝插件就只是普通文字</li>
+      </ul>
+    </div></details>
+    <details class="card"><summary><span class="card-tag">注意</span>表格沒有出來？</summary><div class="card-body">
+      <p>先確認 Dataview 已安裝並啟用。一般表格這樣就會顯示。</p>
+      <p>如果 AI 寫的是 <code>dataviewjs</code>（常用在加總、統計），還要到「設定 → Dataview」打開 <strong>Enable JavaScript Queries</strong>，它預設是關的。打開後，筆記裡的程式碼就能執行，來路不明的筆記不要直接貼進來。</p>
+    </div></details>
+  </div>
+
+  <div class="cards">
+    <details class="card"><summary><span class="card-tag">Skill</span>示範 vault 裡的五個 Skill</summary><div class="card-body">
+      <div class="skills">
+        <div class="live"><code>ob-organize</code><em>現場跑</em><br>整理歸檔：先提計畫，你確認後才搬檔</div>
+        <div class="live"><code>ob-sprout</code><em>現場跑</em><br>發芽：拿筆記當種子，找出關聯和觀點</div>
+        <div><code>ob-weekly-review</code><br>週覆盤：讀一週日記，引導寫週記</div>
+        <div><code>ob-quarterly-review</code><br>季覆盤：照《復盤寫作術》介紹的 12 題框架討論</div>
+        <div><code>ob-search</code><br>搜尋：撈出相關筆記，綜合回答</div>
+      </div>
+    </div></details>
+    <details class="card"><summary><span class="card-tag">為什麼</span>覆盤為什麼要自己寫</summary><div class="card-body">
+      <p>朱騏在《復盤寫作術》裡說，寫日記就是最簡單的覆盤，初學做每日加每週就夠了。</p>
+      <p>他引用創作者 Dickie Bush 的說法：覆盤會留下三種資產，思考框架、SOP、反思洞見，這三種 AI 很難替你生成。Tiago Forte 在新書《Life in Perspective》裡則說，公司要求的覆盤可以交給 AI，為自己做的要親自來。</p>
+      <figure><img src="/assets/talks/obsidian-ai-2026/figs/review12.webp" width="992" height="1059" loading="lazy" decoding="async" alt="資訊圖：打造你的個人新聞稿，12 步反思與洞見"></figure>
+    </div></details>
+    <details class="card"><summary><span class="card-tag">分工</span>AI 做什麼、我自己做什麼</summary><div class="card-body">
+      <p>AI 負責整理、歸檔、搜尋，起草的東西一律先進待確認區。每日筆記一定自己寫，課程與讀書筆記也習慣自己寫，只想蒐集資料的參考書或課程除外。</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="sec" id="s5">
+  <div class="sec-head"><span class="sec-num">05</span><h2>案例二：魔獸遊記《說與火聽》</h2></div>
+  <p class="dek">把玩《魔獸世界：永恆》的過程，請 AI 寫成連載小說</p>
+  <div class="case-head">
+    <figure><img src="/assets/talks/obsidian-ai-2026/figs/wow.webp" width="1024" height="672" loading="lazy" decoding="async" alt="《說與火聽》第一集插圖：清晨的草原"></figure>
+    <p>我想知道，AI 能把我的遊玩過程寫成什麼樣的小說。</p>
+  </div>
+
+  <h3>Obsidian 怎麼用：給 AI 一個不會忘記的地方</h3>
+  <p>連載寫到第十幾集，AI 不會記得第一集寫過什麼。所以人物、地點、時間線都存成筆記，<mark>AI 寫每一集之前先讀，定稿後再把新的內容寫回去</mark>。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>資料夾</th><th>放什麼</th></tr></thead>
+    <tbody>
+      <tr><td><code>knowledge/</code></td><td>知識庫：遊戲歷史、種族、地理，每一筆註明出處</td></tr>
+      <tr><td><code>characters/</code></td><td>主角設定：她是誰、怎麼說話</td></tr>
+      <tr><td><code>stories/第一季、第二季</code></td><td>每集一篇筆記</td></tr>
+      <tr><td><code>stories/設定集/</code></td><td>人物卡、地點卡、時間線、伏筆</td></tr>
+      <tr><td><code>stories/素材/</code></td><td>截圖索引、我的遊玩筆記</td></tr>
+      <tr><td><code>stories/文風樣本/</code></td><td>我喜歡的小說段落，給 AI 學節奏</td></tr>
+      <tr><td><code>.claude/skills/</code></td><td>四個 Skill：整理截圖、寫一集、修稿、發布</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="list">
+    <li><strong>在 Obsidian 讀稿、改字</strong>：故事就是一篇 Markdown 筆記，我直接在上面改，AI 下次會看我改了什麼。</li>
+    <li><strong>用欄位記進度</strong>：每集開頭標明是草稿、已定稿，還是已發布。</li>
+    <li><strong>設定集防止前後矛盾</strong>：誰知道什麼、東西在誰手上，都查得到。</li>
+  </ul>
+
+  <h3>一集怎麼寫出來</h3>
+  <figure><img src="/assets/talks/obsidian-ai-2026/figs/story.webp" width="1500" height="1000" loading="lazy" decoding="async" alt="圖解：我去玩和截圖，AI 讀筆記寫稿，我審稿修改，AI 發布，再回到下一集"></figure>
+  <div class="cards">
+    <details class="card"><summary><span class="card-tag">發布</span>不只寫，還能放上網頁、自動發文</summary><div class="card-body">
+      <ul class="list">
+        <li><strong>放上網頁</strong>：定稿後，AI 把每集筆記組成一個閱讀頁，插圖也一起放好。</li>
+        <li><strong>發到方格子</strong>：AI 操作瀏覽器，貼內文、插圖，填好分類、摘要、標籤，也能排程。發布前由我檢查確認。</li>
+      </ul>
+    </div></details>
+    <details class="card"><summary><span class="card-tag">進階</span>同步上 GitHub，雲端也可以請 AI 寫</summary><div class="card-body">
+      <p>整個 vault 放在 GitHub 的私人專案裡，不在自己的電腦前，也能在雲端開 AI 來寫：</p>
+      <ol class="list">
+        <li>電腦上改完，推上 GitHub。</li>
+        <li>用 Claude Code 的網頁版打開同一個專案，請 AI 寫稿或修稿。</li>
+        <li>AI 改完推回 GitHub，我看過修改內容再合併。</li>
+        <li>回到電腦更新一次，Obsidian 裡就是最新版。</li>
+      </ol>
+      <p><strong>踩過的坑</strong>：截圖只存在我的電腦，沒有上傳。有一次在雲端重做網頁，五十幾張圖少了二十張。需要圖片的工作，還是回自己的電腦做。</p>
+    </div></details>
+    <details class="card"><summary><span class="card-tag">規矩</span>寫給 AI 的三條規矩</summary><div class="card-body">
+      <p>不編造正史、故事裡沒有遊戲介面、貼著真的玩到的事寫。</p>
+    </div></details>
+  </div>
+  <p class="src-line">延伸閱讀：<a href="https://vocus.cc/article/6b1c00e9fd897800012279bf" target="_blank" rel="noopener">《說與火聽》系列介紹文</a></p>
+</section>
+
+<section class="sec" id="s6">
+  <div class="sec-head"><span class="sec-num">06</span><h2>案例三：iPAS AI 應用規劃師</h2></div>
+  <p class="dek">目的只有一個：通過 iPAS AI 應用規劃師中級</p>
+  <figure><img src="/assets/talks/obsidian-ai-2026/figs/ipas-loop.webp" width="1024" height="768" loading="lazy" decoding="async" alt="資訊圖：AI 備考複習迴圈，概念筆記、變形模擬題、標記錯題、逐題講解、手機閃卡，讓錯題主動回來找你"></figure>
+  <p><mark>這個 vault 沒有當第二大腦</mark>，記憶與理解交給考試驗收。</p>
+
+  <div class="flow-cap">複習迴圈</div>
+  <div class="pipe">
+    <div class="p"><b>標記弱點</b></div><div class="ar">→</div>
+    <div class="p"><b>互動理解</b></div><div class="ar">→</div>
+    <div class="p"><b>更新筆記</b></div><div class="ar">→</div>
+    <div class="p"><b>背誦記憶</b></div><div class="ar">→</div>
+    <div class="p key"><b>考題練習</b></div>
+  </div>
+  <p class="dek" style="text-align:center">練習時又答錯的，再回到第一格</p>
+
+  <h3>Obsidian 怎麼用：把筆記變成進度表</h3>
+  <ol class="list">
+    <li><strong>一個考點一篇筆記</strong>，用連結把總覽、概念、比較表、錯題串起來，複習時點一下就能跳過去對照。</li>
+    <li><strong>每篇開頭固定寫欄位</strong>：這個考點的權重、自測幾分、複習幾次、上次哪天複習。</li>
+    <li><strong>Dataview 讀這些欄位</strong>，排成一頁「戰情室」，打開就知道今天該讀哪一篇。</li>
+  </ol>
+  <figure><img src="/assets/talks/obsidian-ai-2026/figs/ipas-dash.webp" width="1290" height="1470" loading="lazy" decoding="async" alt="Obsidian 畫面：考前戰情室，左邊是今天先做什麼和章節地圖，右邊是過關比例、模擬考分數和卡住的概念"><figcaption>考前戰情室：畫面請 AI 做的，資料來自每篇筆記開頭的欄位</figcaption></figure>
+  <p>和案例一的 YAML 加 Dataview 是同一個做法，只是欄位換成分數和複習日期。AI 批改完考卷，會把結果寫回筆記，戰情室就跟著更新。</p>
+
+  <div class="cards">
+    <details class="card"><summary><span class="card-tag">筆記</span>一篇概念筆記長什麼樣子</summary><div class="card-body">
+      <figure><img src="/assets/talks/obsidian-ai-2026/figs/ipas-note.webp" width="1500" height="1125" loading="lazy" decoding="async" alt="資訊圖：一篇概念筆記的結構，開頭是狀態欄位，接著是核心地圖、概念、考古題詳解、判斷表、自測題"></figure>
+    </div></details>
+    <details class="card"><summary><span class="card-tag">架構</span>兩份地基文件、七個 Skill</summary><div class="card-body">
+      <p><code>01-考點權重表.md</code> 是指北針，決定先讀哪裡；<code>00-備考總覽.md</code> 是規則書，寫好資料夾、檔名和欄位的規則。七個 Skill 照著這兩份文件接力：</p>
+      <ul class="list"><li>摘要與建筆記：<code>guide-digest</code>、<code>concept-note</code>、<code>compare-table</code></li><li>出題：<code>mock-exam</code>、<code>code-drill</code></li><li>錯題與覆盤：<code>error-note</code>、<code>progress-review</code></li></ul>
+      <figure><img src="/assets/talks/obsidian-ai-2026/figs/ipas-skills.webp" width="1500" height="1125" loading="lazy" decoding="async" alt="資訊圖：iPAS 中級備考系統，七個 Skill 接力的學習迴圈"></figure>
+    </div></details>
+    <details class="card"><summary><span class="card-tag">畫面</span>vault 長什麼樣子</summary><div class="card-body">
+      <figure><img src="/assets/talks/obsidian-ai-2026/figs/ipas-vault.webp" width="1214" height="694" loading="lazy" decoding="async" alt="Obsidian 畫面：左側 iPAS 備考資料夾結構，右側一份程式綜合練習筆記"></figure>
+      <p>公開範本：<a href="https://github.com/pia8628/iPAS-AI-mid-share" target="_blank" rel="noopener">iPAS-AI-mid-share</a></p>
+    </div></details>
+  </div>
+  <p class="src-line">延伸閱讀：<a href="https://vocus.cc/article/6b0c26c6fd89780001a22ba4" target="_blank" rel="noopener">Obsidian 知識庫 x AI 備考 iPAS AI 應用規劃師中級 通過！</a>｜<a href="https://vocus.cc/article/6b0c48affd89780001a87d96" target="_blank" rel="noopener">自動化 Skill 與 Obsidian 備戰 iPAS AI 中級（附公開範本）</a></p>
+</section>
+
+<div class="part-break"><span class="p-n">PART 03</span><h2>同步、備份與安全</h2></div>
+
+<section class="sec" id="s7" style="padding-top:0">
+  <div class="sec-head"><span class="sec-num">07</span><h2>筆記怎麼同步、怎麼救回來</h2></div>
+  <p class="dek">同步會把你的錯誤也一起同步過去</p>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>官方 Sync</th><th>Git（GitHub）</th><th>雲端硬碟</th></tr></thead>
+    <tbody>
+      <tr><td>適合</td><td>多裝置，含手機</td><td>長期備份</td><td>電腦之間</td></tr>
+      <tr><td>費用</td><td>每月 4 美元起</td><td>免費</td><td>有免費額度</td></tr>
+      <tr><td>手機</td><td>原生支援</td><td>麻煩</td><td>iPhone 只推 iCloud</td></tr>
+      <tr><td>能救多久</td><td>筆記 1 或 12 個月，附件 2 週</td><td>推上 GitHub 的版本都能救，前提是 repo 還在</td><td>多為 30 天</td></tr>
+    </tbody>
+  </table></div>
+
+  <figure><img src="/assets/talks/obsidian-ai-2026/figs/sync.webp" width="1500" height="1000" loading="lazy" decoding="async" alt="圖解：同步是一邊刪了另一邊也不見；備份是另外留一份，拿得回來"></figure>
+  <div class="cards">
+    <details class="card"><summary><span class="card-tag">細節</span>比較表的完整版</summary><div class="card-body">
+      <p><strong>官方 Sync 兩個方案</strong>（2026 年 12 月查的價格，以<a href="https://obsidian.md/sync" target="_blank" rel="noopener">官方方案介紹</a>為準）</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th></th><th>Standard</th><th>Plus</th></tr></thead>
+        <tbody>
+          <tr><td>年繳</td><td>每月 4 美元</td><td>每月 8 美元</td></tr>
+          <tr><td>月繳</td><td>每月 5 美元</td><td>每月 10 美元</td></tr>
+          <tr><td>vault 數量</td><td>1 個</td><td>10 個</td></tr>
+          <tr><td>總容量</td><td>1 GB</td><td>10 GB，可加購到 100 GB</td></tr>
+          <tr><td>單檔上限</td><td>5 MB</td><td>200 MB</td></tr>
+          <tr><td>版本歷史</td><td>1 個月</td><td>12 個月</td></tr>
+        </tbody>
+      </table></div>
+      <ul class="list">
+        <li><strong>官方 Sync</strong>：圖片、PDF 這類附件的版本只留 2 週；剛建立還沒同步就被刪的救不回來</li>
+        <li><strong>Git</strong>：免費的 private repo；有 commit 並推上 GitHub 的版本才救得回來；GitHub 單檔超過 100 MB 會被拒收</li>
+        <li><strong>雲端硬碟</strong>：免費額度 Google 15 GB、OneDrive 5 GB、iCloud 5 GB、Dropbox 2 GB，放筆記通常夠用；Google、OneDrive 的舊版本約留 30 天；官方歸為第三方同步，不保證支援</li>
+      </ul>
+    </div></details>
+    <details class="card"><summary><span class="card-tag">雲端</span>用雲端硬碟要注意的地方</summary><div class="card-body">
+      <ul class="list">
+        <li><strong>iPhone</strong>：官方推薦 Obsidian Sync 或 iCloud。Dropbox、Google Drive、OneDrive 官方不支援，有人用 Remotely Save 這類外掛接上，但不保證穩定</li>
+        <li><strong>Android</strong>：OneDrive 可能不好用，官方建議改用 Dropsync 或 FolderSync 這類 app</li>
+        <li><strong>檔案隨選要關</strong>：OneDrive 設「一律保留在此裝置」、iCloud 關「最佳化 Mac 儲存空間」、Google Drive 設「離線可用」，不然 Obsidian 會讀不到檔案</li>
+        <li><strong>Windows 上的 iCloud</strong>：可能出現重複檔或檔案損壞</li>
+        <li><strong>救回期限</strong>：Dropbox 高階付費方案可延長到 180 或 365 天</li>
+      </ul>
+    </div></details>
+    <details class="card"><summary><span class="card-tag">同步</span>為什麼不要同時用兩套同步</summary><div class="card-body">
+      <p>例如同一個 vault，又開官方 Sync，又放在 iCloud 裡：</p>
+      <ul class="list">
+        <li><strong>兩邊搶著更新</strong>：你剛改完一篇，另一套還拿著舊版，可能把新的蓋掉</li>
+        <li><strong>冒出重複檔</strong>：兩套分不出誰是最新的，就各留一份</li>
+        <li><strong>刪除會互相傳</strong>：一邊誤以為檔案被刪了，另一邊也跟著刪</li>
+      </ul>
+      <p>選一套負責同步就好。</p>
+    </div></details>
+    <details class="card"><summary><span class="card-tag">備份</span>為什麼同步不等於備份</summary><div class="card-body">
+      <ul class="list">
+        <li><strong>同步</strong>：讓每台裝置都長得一樣。你不小心刪了檔案，其他裝置也會跟著刪掉</li>
+        <li><strong>備份</strong>：另外留一份以前的樣子，出事時可以拿回來</li>
+        <li><strong>同步服務的還原有期限</strong>：過了期限，或檔案還沒同步上去就不見，不一定救得回來</li>
+      </ul>
+      <p>一種配法：Sync 負責同步，Git 只在一台電腦上跑，專門當備份。</p>
+    </div></details>
+  </div>
+
+  <h3>讓 AI 動手之前的三層防線</h3>
+  <figure><img src="/assets/talks/obsidian-ai-2026/figs/guards.webp" width="1500" height="1000" loading="lazy" decoding="async" alt="圖解：三層防線。用文字交代，可能忘記；用設定擋住，只擋名單上的；出事能救回，有期限"></figure>
+  <ol class="list">
+    <li><strong>用文字交代</strong>：寫在 Skill、<code>AGENTS.md</code>，或口頭說「不要刪檔」，都只是拜託，不是規定</li>
+    <li><strong>用設定擋住</strong>（hook、deny 清單）：擋得了刪除，擋不了 AI 把整篇內容清空再存檔</li>
+    <li><strong>出事能救回</strong>（垃圾桶、版本歷史、Git）：過期的、還沒備份到的，救不回來</li>
+  </ol>
+  <p><mark>每一層都有擋不到的時候，所以三層都要有。</mark></p>
+
+  <div class="gl-wrap">
+    <p class="gl-hint">點開膠囊，複製提示詞貼給你的 AI，它會幫你設定</p>
+    <div class="gl-row">
+      <details class="gl"><summary>hook</summary><div class="gl-body"><p>像機場的安檢人員。AI 每次要執行動作之前，hook 都先檢查一遍，看到刪檔就攔下來。</p>
+        <div class="copybox"><div class="cb-head"><span>請 AI 建立防刪檔 hook</span><button class="btn copy" type="button">複製</button></div><pre>請幫我建立一個防止刪除檔案的 hook，只套用在目前這個資料夾，原有的設定都要保留。
+
+1. 每次執行指令之前先檢查，遇到下面的指令就擋下來，並說明原因：
+   - Mac／Linux：rm、rmdir、find 搭配 -delete
+   - Windows：Remove-Item、del、erase、rd
+   - Obsidian CLI：delete 加上 permanent
+   - Git：reset --hard、clean -f、push --force
+2. 需要刪除的檔案，改成移到 .trash 資料夾。
+3. 腳本保持簡單，用關鍵字比對就好，30 行以內。寧可多擋，不要漏擋。
+4. 先確認我現在用的工具支不支援 hook，照官方文件的寫法設定。不支援就直接告訴我，不要硬做。
+5. 設定好以後，自己建一個測試檔試刪一次，確認真的擋得下來；再試一個一般指令，確認沒有誤擋。
+6. 最後給我看設定檔，並告訴我需不需要重新啟動。</pre></div></div></details>
+      <details class="gl"><summary>deny 清單</summary><div class="gl-body"><p>像機場的違禁品清單，列在上面的一律不准帶上飛機。把刪除指令列進去，AI 要執行時就會被擋下來。</p>
+        <div class="copybox"><div class="cb-head"><span>請 AI 建立禁止指令清單</span><button class="btn copy" type="button">複製</button></div><pre>請幫我在這個資料夾的 AI 設定檔，加上禁止執行的指令清單，原有的設定都要保留：
+
+- 刪除：rm、rmdir、Remove-Item、del
+- Git 不可逆操作：reset --hard、push --force、push -f、clean -f、branch -D
+- 最高權限：sudo
+- 磁碟破壞：dd、mkfs、diskutil erase
+- 權限濫用：chmod 777
+- 系統關機、重開：shutdown、reboot
+- 檔案清空：truncate
+
+先確認我現在用的工具（Claude Code、Codex、Antigravity 等）要寫在哪個設定檔，照官方文件的寫法設定。
+完成後給我看設定檔，並提醒我重新啟動，確認設定有生效。</pre></div></div></details>
+    </div>
+    <p class="src-line">提示詞改寫自我上過的「Claude AI 驅動全端開發工作流」課程。</p>
+  </div>
+
+  <div class="note"><span class="t">初學者的兩個最低設定</span>
+    <p>① 刪除的檔案移到 vault 的 <code>.trash</code> 資料夾：設定 → 檔案與連結 → 刪除檔案設定 → 移至軟體回收筒（.trash 資料夾）。</p>
+    <p>② AI 的產出先放暫存資料夾，人看過才搬到正式資料夾。</p>
+  </div>
+</section>
+
+<div class="part-break"><span class="p-n">結尾</span><h2>哪些事留給自己</h2></div>
+
+<section class="sec" id="s8" style="padding-top:0">
+  <div class="sec-head"><span class="sec-num">08</span><h2>大腦不外包</h2></div>
+  <div class="note"><p><mark>全部都叫 AI 寫的知識庫，不叫第二大腦。</mark></p><p>不做知識搬運工。請 AI 寫進去之前，要留下自己的想法。</p></div>
+
+  <div class="tree">
+    <div class="tree-cap">這件事要不要外包給 AI？先問：</div>
+    <div class="q">這件事，能不能拓展我的認知？</div>
+    <div class="br">
+      <div class="me"><i>能</i><b>自己做</b>可以和 AI 討論</div>
+      <div><i>不能，有明確目標</i><b>交給 AI 做完</b>自己驗收</div>
+      <div><i>不能，固定重複</i><b>讓 AI 自動做</b>照規定跑</div>
+    </div>
+  </div>
+  <p class="dek" style="text-align:center">判準來自朱騏的問句</p>
+
+  <h3>下一步行動</h3>
+  <p>想一件你這週的工作，放進這三格：</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>能拓展我的認知</th><th>不能，但目標明確</th><th>不能，而且固定重複</th></tr></thead>
+    <tbody>
+      <tr class="blank"><td></td><td></td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p>挑一件放在第二格或第三格的，下週試著交給 AI 做一次。</p>
+
+  <figure><img src="/assets/talks/obsidian-ai-2026/figs/expand.webp" width="1323" height="1189" loading="lazy" decoding="async" alt="資訊圖：這個動作有沒有拓展我的認知，左邊 AI 協助的事，右邊我要做的事"></figure>
+
+  <h3>我停用了一個寫卡片的 Skill</h3>
+  <p>我在幾個月前曾經設計了一個 Agent Skill，主要功能是和我問答，拆解文章重點，寫成筆記卡片，為的是更快的消化我讀到的資料，但最後暫時沒有繼續使用這個 Skill，因為我發現這些 AI 協助撰寫的筆記卡片，我回去看的時候沒有熟悉感，就好像又讀了新的東西一樣。</p>
+  <p>用自己的話做筆記，目的是增加必要難度，在自己的大腦劃個刻痕，留下一點印象。<mark>未經消化的資訊不是知識，只是另一種形式的囤積。</mark></p>
+  <p class="src-line">出自我的文章：<a href="https://vocus.cc/article/6a1fcbcefd897800012eb2f8" target="_blank" rel="noopener">再讀《筆記的方法》換了工具，多了 AI，筆記這件事還是以我為主</a></p>
+
+  <p style="margin-top:34px">今天的三個案例，AI 都幫了很多忙，但日記是我自己寫的，遊戲是我自己玩的，考試也是我自己去考的。</p>
+  <p class="ask">你的筆記裡，哪一塊你想留給自己寫？</p>
+</section>
+
+<section class="sec" id="s9">
+  <div class="sec-head"><span class="sec-num">09</span><h2>下課後可以先做的事</h2></div>
+  <ol class="list">
+    <li>下載 Obsidian，開一個空資料夾當 vault。</li>
+    <li>到設定 → 檔案與連結，把刪除的檔案改成移到 <code>.trash</code> 資料夾。</li>
+    <li>連續寫一週日記，長短不拘，用自己的話寫。這份先留給自己。</li>
+    <li>另外開一個練習用的 vault，放兩三篇虛構筆記，例如一個虛構人物的日記。</li>
+    <li>只開讀取權限，讓 AI 讀練習用的 vault，問它「這個人這週在忙什麼？請附上檔名和原文」，再打開筆記核對。</li>
+  </ol>
+</section>
+
+<section class="sec" id="s10">
+  <div class="sec-head"><span class="sec-num">10</span><h2>延伸閱讀</h2></div>
+  <h3>我的文章</h3>
+  <ul class="src-list list">
+    <li><a href="https://vocus.cc/article/6a1fcbcefd897800012eb2f8" target="_blank" rel="noopener">再讀《筆記的方法》換了工具，多了 AI，筆記這件事還是以我為主</a></li>
+    <li><a href="https://vocus.cc/article/666e55f7fd897800018fcf60" target="_blank" rel="noopener">《筆記的方法》筆記，是增援未來的自己</a></li>
+    <li><a href="https://vocus.cc/article/69cfcf30fd897800018b9e1b" target="_blank" rel="noopener">從「記錄」到「洞察」：用 AI 解鎖 Obsidian 日記的真正價值</a></li>
+    <li><a href="https://vocus.cc/article/6922b46efd897800014233ac" target="_blank" rel="noopener">Google AI Agent 五日密集課程 學習心得</a></li>
+    <li><a href="https://vocus.cc/article/68e0b862fd8978000168436a" target="_blank" rel="noopener">當 AI 可以總結萬卷書，我們還需要寫心得嗎？</a></li>
+    <li><a href="https://vocus.cc/article/6b0c26c6fd89780001a22ba4" target="_blank" rel="noopener">Obsidian 知識庫 x AI 備考 iPAS AI 應用規劃師中級 通過！</a></li>
+    <li><a href="https://vocus.cc/article/6b0c48affd89780001a87d96" target="_blank" rel="noopener">自動化 Skill 與 Obsidian 備戰 iPAS AI 中級（附公開範本）</a></li>
+    <li><a href="https://vocus.cc/article/6b1c00e9fd897800012279bf" target="_blank" rel="noopener">《說與火聽》系列介紹文</a></li>
+    <li><a href="https://vocus.cc/article/6a3d330efd8978000170bc7d" target="_blank" rel="noopener">Prompt 的下一步：把經驗變成 Skill</a></li>
+    <li><a href="https://vocus.cc/article/69c73065fd8978000126d8ac" target="_blank" rel="noopener">非工程師也能上手：用 AI 讓 Obsidian 筆記變成個人網站</a></li>
+    <li>iPAS 備考的公開範本：<a href="https://github.com/pia8628/iPAS-AI-mid-share" target="_blank" rel="noopener">iPAS-AI-mid-share</a></li>
+  </ul>
+  <h3>參考資料</h3>
+  <ul class="src-list list">
+    <li><a href="https://obsidian.md/help/data-storage" target="_blank" rel="noopener">How Obsidian stores data</a>（Obsidian 官方）</li>
+    <li><a href="https://obsidian.md/help/sync-notes" target="_blank" rel="noopener">Sync your notes across devices</a>（Obsidian 官方）</li>
+    <li><a href="https://obsidian.md/help/backup" target="_blank" rel="noopener">Back up your notes</a>（Obsidian 官方）</li>
+    <li><a href="https://obsidian.md/help/connectors" target="_blank" rel="noopener">Connectors</a>（Obsidian 官方）</li>
+    <li><a href="https://obsidian.md/help/cli" target="_blank" rel="noopener">Obsidian CLI</a>（Obsidian 官方）</li>
+    <li><a href="https://obsidian.md/sync" target="_blank" rel="noopener">Obsidian Sync 方案與價格</a>、<a href="https://obsidian.md/clipper" target="_blank" rel="noopener">Obsidian Web Clipper</a>（Obsidian 官方）</li>
+    <li><a href="https://support.claude.com/en/articles/13345190-get-started-with-cowork" target="_blank" rel="noopener">Get started with Cowork</a>（Claude 官方）</li>
+    <li><a href="https://community.obsidian.md/plugins/editing-toolbar" target="_blank" rel="noopener">Editing Toolbar</a>、<a href="https://community.obsidian.md/plugins/calendar-reborn" target="_blank" rel="noopener">Calendar Reborn</a>、<a href="https://community.obsidian.md/plugins/obsidian-excalidraw-plugin" target="_blank" rel="noopener">Excalidraw</a> 外掛頁</li>
+    <li>各家雲端硬碟的救回期限：<a href="https://support.google.com/drive/answer/2405957" target="_blank" rel="noopener">Google</a>、<a href="https://support.microsoft.com/en-us/office/restore-deleted-files-or-folders-in-onedrive-949ada80-0026-4db3-a953-c99083e6a84f" target="_blank" rel="noopener">OneDrive</a>、<a href="https://support.apple.com/guide/icloud/recover-deleted-files-mmae56ea1ca5/icloud" target="_blank" rel="noopener">iCloud</a>、<a href="https://help.dropbox.com/delete-restore/recover-deleted-files-folders" target="_blank" rel="noopener">Dropbox</a></li>
+  </ul>
+  <div class="foot">AI 分享教材　｜　佳臨</div>
+</section>
+
+</div>
+</main>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var root=document.documentElement;
+
+  var tBtn=document.getElementById("themeBtn");
+  tBtn.addEventListener("click",function(){
+    if(root.getAttribute("data-look")==="light") root.removeAttribute("data-look");
+    else root.setAttribute("data-look","light");
+  });
+
+  var eBtn=document.getElementById("expandBtn");
+  eBtn.addEventListener("click",function(){
+    var all=document.querySelectorAll("details.card,details.gl");
+    var anyClosed=false,i;
+    for(i=0;i<all.length;i++){ if(!all[i].open){anyClosed=true;break;} }
+    for(i=0;i<all.length;i++){ all[i].open=anyClosed; }
+    eBtn.textContent=anyClosed?"收合全部細節":"展開全部細節";
+  });
+
+  var sb=document.getElementById("sidebar"),nBtn=document.getElementById("navBtn");
+  if(nBtn){
+    nBtn.addEventListener("click",function(){ sb.classList.toggle("open"); });
+    document.getElementById("toc").addEventListener("click",function(e){
+      if(e.target.closest("a")) sb.classList.remove("open");
+    });
+  }
+
+  /* 桌機側欄收合，記住上次的選擇 */
+  function setSide(off){
+    root.classList.toggle("side-off",off);
+    try{ localStorage.setItem("side-off",off?"1":"0"); }catch(e){}
+  }
+  try{ if(localStorage.getItem("side-off")==="1") root.classList.add("side-off"); }catch(e){}
+  document.getElementById("sideClose").addEventListener("click",function(){
+    if(window.innerWidth<=900){ sb.classList.remove("open"); nBtn.focus(); return; }
+    setSide(true); document.getElementById("sideOpen").focus();
+  });
+  document.getElementById("sideOpen").addEventListener("click",function(){
+    setSide(false); document.getElementById("sideClose").focus();
+  });
+
+  /* 四個階段：點一格換說明 */
+  var tabs=[].slice.call(document.querySelectorAll("#stages [role=tab]"));
+  function pick(k,focus){
+    tabs.forEach(function(t,n){
+      t.setAttribute("aria-selected",n===k?"true":"false"); t.tabIndex=n===k?0:-1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden=n!==k;
+    });
+    if(focus) tabs[k].focus();
+  }
+  tabs.forEach(function(t,n){
+    t.addEventListener("click",function(){ pick(n); });
+    t.addEventListener("keydown",function(e){
+      if(e.key==="ArrowRight") pick((n+1)%tabs.length,true);
+      if(e.key==="ArrowLeft") pick((n+tabs.length-1)%tabs.length,true);
+    });
+  });
+
+  /* 複製提示詞：剪貼簿權限被擋時改用選取複製，再不行就把文字選起來 */
+  document.addEventListener("click",function(e){
+    var b=e.target.closest(".copy"); if(!b) return;
+    var pre=b.closest(".copybox").querySelector("pre");
+    function done(ok){ b.textContent=ok?"已複製":"請按 Ctrl+C"; setTimeout(function(){ b.textContent="複製"; },2000); }
+    function old(){
+      var r=document.createRange(); r.selectNodeContents(pre);
+      var s=window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      var ok=false; try{ ok=document.execCommand("copy"); }catch(x){}
+      if(ok) s.removeAllRanges();
+      done(ok);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(pre.textContent).then(function(){ done(true); },old);
+    } else old();
+  });
+
+  var links=[].slice.call(document.querySelectorAll("#toc a"));
+  var targets=links.map(function(a){ return document.getElementById(a.getAttribute("href").slice(1)); });
+  var fill=document.getElementById("pctFill"),pct=document.getElementById("pctText"),tb=document.getElementById("tbFill");
+  var ticking=false;
+  function update(){
+    ticking=false;
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    var p=h>0?Math.min(100,Math.max(0,Math.round(window.scrollY/h*100))):0;
+    fill.style.width=p+"%"; pct.textContent=p+"%"; if(tb) tb.style.width=p+"%";
+    var active=0;
+    for(var i=0;i<targets.length;i++){
+      if(targets[i] && targets[i].getBoundingClientRect().top<=140) active=i;
+    }
+    for(var j=0;j<links.length;j++){ links[j].classList.toggle("on", j===active); }
+  }
+  window.addEventListener("scroll",function(){
+    if(!ticking){ ticking=true; window.requestAnimationFrame(update); }
+  },{passive:true});
+  window.addEventListener("resize",update);
+  update();
+
+  document.addEventListener("click",function(e){
+    var img=e.target.closest("figure img");
+    if(!img) return;
+    var box=document.createElement("div");
+    box.className="lightbox";
+    var big=document.createElement("img");
+    big.src=img.src; big.alt=img.alt;
+    box.appendChild(big);
+    box.addEventListener("click",function(){ box.remove(); });
+    document.body.appendChild(box);
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"){
+      var b=document.querySelector(".lightbox"); if(b) b.remove();
+      if(sb) sb.classList.remove("open");
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

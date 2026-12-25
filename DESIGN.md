@@ -10,6 +10,8 @@ colors:
   topic-quality: "#E2583E"
   on-quality: "#16181B"
   topic-ai: "#3A6FD8"
+  topic-pkm: "#2B7A57"
+  on-pkm: "#FFFFFF"
   on-ai: "#FFFFFF"
   marker: "#F7E26B"
   hole: "#1E2024"
@@ -144,7 +146,7 @@ components:
 
 **Key Characteristics:**
 - 鐵灰壓紋封面＋純白打孔內頁，兩種材質就是全部的底。
-- 每場分享一張分頁籤，顏色只表示主題（品質管理橘、AI 協作開發藍）。
+- 每場分享一張分頁籤，顏色只表示主題（品質管理橘、AI 協作開發藍、個人知識管理綠）。
 - 每場分享只有一道黃色螢光筆。
 - 素材圖負責材質（插袋、活頁環、紋理），文字永遠是活的 HTML。
 - 顏色全部集中在 `:root` 自訂屬性，方便日後整套換色。

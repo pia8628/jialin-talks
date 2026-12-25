@@ -26,6 +26,7 @@
   --ink-2:#4A4F57;
   --topic-quality:#E2583E;  --on-quality:#16181B;   /* 品質管理 */
   --topic-ai:#3A6FD8;       --on-ai:#FFFFFF;        /* AI 協作開發 */
+  --topic-pkm:#2B7A57;      --on-pkm:#FFFFFF;       /* 個人知識管理 */
   --marker:#F7E26B;         /* 螢光筆 */
   --hole:#1E2024;
   --card:#F8F9FC;           /* 名牌卡紙（與插袋素材同色） */
@@ -84,6 +85,7 @@ a{color:inherit}
   transform:perspective(19cqw) rotateX(20deg);transform-origin:50% 100%;
   box-shadow:inset 0 .12cqw 0 rgba(255,255,255,.28),inset 0 -.5cqw .6cqw -.3cqw rgba(0,0,0,.22);filter:brightness(.82) saturate(.9)}
 .tab--ai{--bg:var(--topic-ai);--on:var(--on-ai)}
+.tab--pkm{--bg:var(--topic-pkm);--on:var(--on-pkm)}
 .tab:hover{transform:translateY(.45cqw)}
 .tab[aria-selected="false"]{color:var(--on-dim)}  /* 退後變暗的籤：白字才夠對比 */
 .tab[aria-selected="true"]{z-index:3;transform:none}
@@ -112,6 +114,7 @@ a{color:inherit}
 .chip{position:absolute;left:57.99%;top:34.10%;height:7.10%;padding:0 1.2cqw;display:flex;align-items:center;border-radius:999px;
   font-size:1.43cqw;font-weight:600;letter-spacing:.04em;text-decoration:none}
 .chip--ai{background:var(--topic-ai);color:var(--on-ai)}
+.chip--pkm{background:var(--topic-pkm);color:var(--on-pkm)}
 .chip--quality{background:var(--topic-quality);color:var(--on-quality)}
 .talk-meta{position:absolute;left:57.99%;top:45.59%;margin:0;font-size:1.76cqw;letter-spacing:.1em;color:var(--ink)}
 .talk-meta span+span{margin-left:2.4cqw}
@@ -244,6 +247,10 @@ a{color:inherit}
   </header>
 
   <div class="tabs" role="tablist" aria-label="分享場次">
+    <button class="tab tab--pkm" role="tab" id="tab-obsidian" aria-controls="p-obsidian-ai-2026" aria-selected="false" tabindex="-1">
+      <span class="tab__title">個人知識管理｜Obsidian 入門：讓 AI 讀懂你的筆記</span>
+      <span class="tab__meta mono">2026-12&emsp;約 2 小時</span>
+    </button>
     <button class="tab tab--quality" role="tab" id="tab-apqp" aria-controls="p-apqp3-cp1-overview" aria-selected="false" tabindex="-1">
       <span class="tab__title">品質管理｜APQP 第三版 &amp; 管制計劃第一版：改版總覽</span>
       <span class="tab__meta mono">2026-10&emsp;約 2 小時</span>
@@ -260,6 +267,22 @@ a{color:inherit}
 
   <div class="sheet">
   <div class="holes" aria-hidden="true"></div>
+  <section class="panel" id="p-obsidian-ai-2026" role="tabpanel" aria-labelledby="tab-obsidian" hidden>
+    <div class="carousel" aria-roledescription="輪播" aria-label="講義插圖">
+      <div class="track" tabindex="0">
+        <img src="assets/talks/obsidian-ai-2026/01.webp" alt="插圖：深夜書桌前，一位男生在台燈下親手寫筆記，旁邊的小機器人在讀飛起來的筆記卡片" width="1200" height="750" loading="lazy">
+      </div>
+      <button class="nav nav--prev" type="button" aria-label="上一張"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
+      <button class="nav nav--next" type="button" aria-label="下一張"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>
+      <div class="dots"></div>
+    </div>
+    <h2 class="talk-title">Obsidian 入門：<br>讓 AI 讀懂你的筆記</h2>
+    <span class="chip chip--pkm">個人知識管理</span>
+    <p class="talk-meta mono"><span>2026-12</span><span>約 2 小時</span></p>
+    <p class="hl"><mark>筆記給 AI 讀，<span class="nb">思考留給自己</span></mark></p>
+    <a class="open" href="/obsidian-ai-2026/"><span>翻開講義</span><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h27M22 5l7 7-7 7"/></svg></a>
+  </section>
+
   <section class="panel" id="p-ai-coding-2026" role="tabpanel" aria-labelledby="tab-ai">
     <div class="carousel" aria-roledescription="輪播" aria-label="上課照片">
       <div class="track" tabindex="0">
@@ -336,6 +359,7 @@ a{color:inherit}
       <ul class="topics">
         <li><a class="chip chip--ai" href="#ai-coding-2026">AI 協作開發</a></li>
         <li><a class="chip chip--quality" href="#apqp3-cp1-overview">品質管理</a></li>
+        <li><a class="chip chip--pkm" href="#obsidian-ai-2026">個人知識管理</a></li>
       </ul>
     </div>
     <p class="sign"><span>佳臨｜製造業 × Vibe Coder</span><a href="https://vocus.cc/salon/KBPclub" target="_blank" rel="noopener">方格子</a></p>

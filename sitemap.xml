@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://talks.iterlab.dev/</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://talks.iterlab.dev/ai-coding-2026/</loc>
@@ -15,5 +15,9 @@
   <url>
     <loc>https://talks.iterlab.dev/aiag-vda-pfmea-2023/</loc>
     <lastmod>2026-10-23</lastmod>
+  </url>
+  <url>
+    <loc>https://talks.iterlab.dev/obsidian-ai-2026/</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
 </urlset>
