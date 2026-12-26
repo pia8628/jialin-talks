@@ -153,6 +153,11 @@ code{font-family:"JetBrains Mono","Noto Sans TC",ui-monospace,monospace;font-siz
 .hero .lede{margin-top:20px;color:var(--ink-2);font-size:19px}
 .hero-meta{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:14.5px;color:var(--muted)}
 .hero-meta b{color:var(--ink-2);font-weight:500}
+.hero-qr{margin-top:28px;display:flex;align-items:center;gap:20px}
+.hero-qr svg{flex:none;width:168px;height:168px;border-radius:8px}
+.hero-qr p{margin:0;font-size:15.5px;color:var(--muted)}
+.hero-qr b{display:block;margin-bottom:4px;font-size:18px;color:var(--ink)}
+@media (max-width:640px){.hero-qr{display:none}}
 .rule-gold{height:2px;width:52px;background:var(--gold);margin-top:28px}
 
 /* ---------- sections ---------- */
@@ -355,6 +360,24 @@ details.gl>summary:hover,details.gl[open]>summary{background:var(--gold-soft)}
 .rd div::before{content:"";position:absolute;left:50%;top:-29px;height:28px;border-left:2px dashed var(--gold)}
 .rd b{display:block;color:var(--ink);font-size:16px}
 .cap{text-align:center;font-size:14.5px;color:var(--muted);margin-top:14px}
+/* 光譜：左端 AI 全面代管、右端全部人工整理；圓點標各 vault 的位置（--at） */
+:root{--sp-ai:#5B8DD9;--sp-me:#C9A15A}
+.spectrum{margin:22px 0}
+.sp-who,.sp-ends{display:flex;justify-content:space-between;gap:20px}
+.sp-who{font-size:14.5px;font-weight:700;color:var(--ink-2)}
+.sp-bar{position:relative;height:14px;margin:10px 12px 14px;background:linear-gradient(90deg,var(--sp-ai),var(--sp-me))}
+.sp-bar::before,.sp-bar::after{content:"";position:absolute;top:-6px;border:13px solid transparent}
+.sp-bar::before{right:100%;border-left-width:0;border-right-color:var(--sp-ai)}
+.sp-bar::after{left:100%;border-right-width:0;border-left-color:var(--sp-me)}
+.sp-dot{position:absolute;top:50%;left:var(--at);width:20px;height:20px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);transform:translate(-50%,-50%)}
+.sp-ends>div{flex:0 0 46%}
+.sp-ends>:last-child{margin-right:1%;text-align:center}
+.sp-who>:last-child{text-align:right}
+.sp-ends h5{margin:0 0 4px;font-family:"Noto Serif TC",serif;font-size:19px}
+.sp-ends p{margin:0;font-size:15.5px;color:var(--ink-2);line-height:1.7}
+.mini-quote{margin:22px 0;padding:2px 0 2px 18px;border-left:3px solid var(--gold)}
+.mini-quote blockquote{margin:0;font-size:16px;line-height:1.8;color:var(--ink-2)}
+.mini-quote figcaption{margin-top:8px;font-size:14.5px;color:var(--muted);text-align:left}
 .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:22px 0}
 .duo .b{border:1px solid var(--line);border-radius:9px;padding:14px 16px;background:var(--surface)}
 .duo .b.me{border-color:var(--gold);background:var(--gold-soft)}
@@ -378,6 +401,8 @@ details.gl>summary:hover,details.gl[open]>summary{background:var(--gold-soft)}
 .tree .br>div.me{border-color:var(--gold);background:var(--gold-soft)}
 .tree .br i{display:block;font-style:normal;font-size:13px;color:var(--muted);font-family:"JetBrains Mono",monospace}
 .tree .br b{display:block;font-size:16px;margin-top:2px}
+.fig-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin:20px 0}
+.fig-pair figure{margin:0}
 .case-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center;margin:20px 0}
 .case-head figure{margin:0}
 .case-head p{margin:0 !important}
@@ -386,6 +411,7 @@ details.gl>summary:hover,details.gl[open]>summary{background:var(--gold-soft)}
 .skills div.live{border-color:var(--gold);background:var(--gold-soft)}
 .skills code{display:inline-block;margin-bottom:4px}
 .skills em{font-style:normal;font-size:12.5px;color:var(--accent-text);font-family:"JetBrains Mono",monospace;margin-left:6px}
+.quote-src{margin-top:10px;font-family:"Noto Sans TC",sans-serif;font-size:14.5px;font-weight:400;line-height:1.6;color:var(--muted)}
 .ask{font-family:"Noto Serif TC",serif;font-size:24px;font-weight:700;margin:34px 0 0;line-height:1.5}
 @media (max-width:640px){
   .pipe{flex-direction:column}
@@ -454,18 +480,23 @@ figcaption a{color:inherit}
     <a href="#top"><span class="n">00</span><span>關於我、這堂課要做什麼</span></a>
     <div class="toc-part">第一部 · 筆記與工具</div>
     <a href="#s1"><span class="n">01</span><span>為什麼要自己寫筆記</span></a>
-    <a href="#s2"><span class="n">02</span><span>Obsidian 是什麼</span></a>
-    <a href="#s3"><span class="n">03</span><span>把 AI 接上 Obsidian</span></a>
+    <a href="#s2"><span class="n">02</span><span>知識管理與人機分工</span></a>
+    <a href="#s3"><span class="n">03</span><span>Obsidian 是什麼</span></a>
+    <a href="#s4"><span class="n">04</span><span>把 AI 接上 Obsidian</span></a>
     <div class="toc-part">第二部 · 三個案例</div>
-    <a href="#s4"><span class="n">04</span><span>日常主要 vault</span></a>
-    <a href="#s5"><span class="n">05</span><span>魔獸遊記《說與火聽》</span></a>
-    <a href="#s6"><span class="n">06</span><span>iPAS AI 應用規劃師</span></a>
+    <a href="#s5"><span class="n">05</span><span>日常主要 vault</span></a>
+    <a href="#s6"><span class="n">06</span><span>魔獸遊記《說與火聽》</span></a>
+    <a href="#s7"><span class="n">07</span><span>iPAS AI 應用規劃師</span></a>
     <div class="toc-part">第三部 · 同步與安全</div>
-    <a href="#s7"><span class="n">07</span><span>同步、備份與三層防線</span></a>
+    <a href="#s8"><span class="n">08</span><span>同步與備份</span></a>
+    <a href="#s9"><span class="n">09</span><span>三道防線</span></a>
     <div class="toc-part">結尾</div>
-    <a href="#s8"><span class="n">08</span><span>大腦不外包</span></a>
-    <a href="#s9"><span class="n">09</span><span>下課後可以先做的事</span></a>
-    <a href="#s10"><span class="n">10</span><span>延伸閱讀</span></a>
+    <a href="#s10"><span class="n">10</span><span>大腦不外包</span></a>
+    <a href="#s11"><span class="n">11</span><span>下課後可以先做的事</span></a>
+    <a href="#s12"><span class="n">12</span><span>延伸閱讀</span></a>
+    <div class="toc-part">附錄</div>
+    <a href="#a1"><span class="n">A</span><span>Markdown 語法</span></a>
+    <a href="#a2"><span class="n">B</span><span>四個入門 Skill</span></a>
   </nav>
   <div class="sidebar-foot">
     <button class="btn" id="themeBtn">◐ 深／淺色</button>
@@ -489,6 +520,11 @@ figcaption a{color:inherit}
     <span>分享人 <b>Jaylin 佳臨</b></span>
     <span>時間 <b>120 分鐘（含 QA）</b></span>
   </div>
+  <!-- 講義連結 QR code：手機版不顯示（已經在看講義了） -->
+  <div class="hero-qr">
+    <svg role="img" aria-label="講義連結 QR code" viewBox="0 0 41 41" class="segno"><path fill="#fff" d="M0 0h41v41h-41z"/><path class="qrline" stroke="#000" d="M4 4.5h7m1 0h1m2 0h1m2 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h1m5 0h1m1 0h2m1 0h5m1 0h1m8 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m3 0h1m1 0h1m1 0h3m1 0h4m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h2m2 0h1m5 0h3m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m4 0h2m3 0h3m4 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m3 0h8m3 0h2m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-24 1h1m4 0h3m1 0h1m5 0h1m-24 1h1m4 0h4m1 0h2m1 0h4m4 0h1m2 0h1m5 0h2m-33 1h4m3 0h7m2 0h1m1 0h2m1 0h3m4 0h3m-28 1h1m1 0h2m2 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m2 0h1m2 0h1m1 0h1m-30 1h1m2 0h2m2 0h1m2 0h1m1 0h2m7 0h3m2 0h4m1 0h1m-33 1h1m4 0h3m4 0h2m1 0h6m1 0h1m1 0h1m1 0h2m4 0h1m-33 1h2m2 0h2m1 0h5m1 0h1m1 0h1m1 0h1m3 0h3m2 0h2m1 0h1m1 0h2m-33 1h1m5 0h1m1 0h1m1 0h1m1 0h2m1 0h3m2 0h2m3 0h2m2 0h1m1 0h1m-24 1h4m1 0h1m5 0h1m5 0h1m3 0h2m1 0h1m-33 1h1m3 0h1m1 0h1m2 0h1m1 0h2m6 0h1m2 0h4m1 0h2m3 0h1m-33 1h4m5 0h3m2 0h2m1 0h1m1 0h2m1 0h2m1 0h2m2 0h4m-33 1h2m1 0h4m1 0h2m3 0h1m5 0h2m1 0h4m1 0h1m1 0h2m1 0h1m-33 1h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m3 0h1m2 0h1m4 0h1m2 0h4m-29 1h2m1 0h1m1 0h1m1 0h3m2 0h5m3 0h3m1 0h3m1 0h1m-32 1h1m2 0h1m4 0h1m1 0h1m1 0h2m1 0h1m3 0h2m2 0h2m2 0h3m-30 1h1m5 0h2m2 0h1m2 0h1m1 0h2m1 0h1m2 0h2m1 0h2m2 0h2m1 0h1m-32 1h1m1 0h2m3 0h2m2 0h2m1 0h1m1 0h1m2 0h2m2 0h1m5 0h4m-33 1h3m1 0h4m1 0h6m4 0h2m3 0h6m1 0h1m-24 1h2m2 0h1m2 0h1m3 0h2m3 0h1m3 0h1m1 0h1m1 0h1m-33 1h7m1 0h2m1 0h1m1 0h1m1 0h1m5 0h1m1 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m2 0h2m1 0h9m1 0h3m3 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m3 0h1m2 0h2m1 0h1m3 0h6m1 0h1m-32 1h1m1 0h3m1 0h1m6 0h2m1 0h1m1 0h2m2 0h4m1 0h2m1 0h1m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m3 0h2m3 0h4m1 0h3m1 0h3m1 0h2m-33 1h1m5 0h1m1 0h2m1 0h1m2 0h3m1 0h2m2 0h1m4 0h4m-31 1h7m2 0h1m1 0h3m3 0h1m2 0h1m1 0h4m1 0h1m1 0h1m1 0h1"/></svg>
+    <p><b>掃描開啟講義</b><a href="https://talks.iterlab.dev/obsidian-ai-2026/">talks.iterlab.dev/obsidian-ai-2026</a></p>
+  </div>
   <div class="rule-gold"></div>
 </header>
 
@@ -510,16 +546,12 @@ figcaption a{color:inherit}
   <p>這堂課兩個小時，只看示範，不帶安裝。適合已經用過一陣子 AI、想讓它更懂自己的人。</p>
   <div class="note"><p>課程結束後，希望你帶走的不只是照著做的架構，而是一個念頭：<mark>我可以開始把自己的經驗存起來，讓 AI 有效利用。</mark></p></div>
   <div class="table-wrap"><table>
-    <thead><tr><th>段落</th><th>時間</th></tr></thead>
+    <thead><tr><th>段落</th><th>內容</th></tr></thead>
     <tbody>
-      <tr><td>開場</td><td>5 分鐘</td></tr>
-      <tr><td>為什麼要自己寫筆記</td><td>10 分鐘</td></tr>
-      <tr><td>Obsidian 是什麼</td><td>20 分鐘</td></tr>
-      <tr><td>把 AI 接上 Obsidian</td><td>10 分鐘</td></tr>
-      <tr><td>三個案例</td><td>40 分鐘</td></tr>
-      <tr><td>同步、備份與安全</td><td>15 分鐘</td></tr>
-      <tr><td>大腦不外包</td><td>10 分鐘</td></tr>
-      <tr><td>QA</td><td>10 分鐘</td></tr>
+      <tr><td>開場</td><td>關於我、這堂課要做什麼</td></tr>
+      <tr><td>上半場</td><td>為什麼要自己寫筆記、知識管理與人機分工、Obsidian 是什麼、把 AI 接上 Obsidian</td></tr>
+      <tr><td>下半場</td><td>三個案例、同步與備份、三道防線</td></tr>
+      <tr><td>結尾</td><td>大腦不外包、QA</td></tr>
     </tbody>
   </table></div>
   <h3>課前準備</h3>
@@ -540,46 +572,27 @@ figcaption a{color:inherit}
 
 <section class="sec" id="s1">
   <div class="sec-head"><span class="sec-num">01</span><h2>為什麼要自己寫筆記</h2></div>
-  <p class="dek">AI 放大的是明確的目的；目的模糊時，它放大的是焦慮</p>
-  <p>很多人訂了 AI，卻不知道拿它做什麼。<mark>第一步是先想清楚「我想完成什麼」</mark>，再把自己的經驗集中在同一個地方。</p>
-
-  <div class="flow-cap">知識管理的四個階段：點每一格看例子</div>
-  <div class="stages" id="stages">
-    <div class="pipe" role="tablist" aria-label="知識管理的四個階段">
-      <button class="p" role="tab" id="st1" aria-controls="sp1" aria-selected="true"><b>抓取</b><span>收進來</span></button><div class="ar">→</div>
-      <button class="p" role="tab" id="st2" aria-controls="sp2" aria-selected="false" tabindex="-1"><b>組織</b><span>放對地方</span></button><div class="ar">→</div>
-      <button class="p" role="tab" id="st3" aria-controls="sp3" aria-selected="false" tabindex="-1"><b>提煉</b><span>寫成自己的話</span></button><div class="ar">→</div>
-      <button class="p" role="tab" id="st4" aria-controls="sp4" aria-selected="false" tabindex="-1"><b>應用</b><span>拿來用</span></button>
-    </div>
-    <div class="stage-panel" role="tabpanel" id="sp1" aria-labelledby="st1"><p><strong>先收到同一個地方，不急著整理。</strong></p><p>例子：滑到一篇談習慣的文章，覺得有用，先存進收件匣。</p></div>
-    <div class="stage-panel" role="tabpanel" id="sp2" aria-labelledby="st2" hidden><p><strong>分類、加標籤，讓自己和 AI 之後都找得到。</strong></p><p>例子：這篇文章歸到「文章」資料夾，標上「習慣」，再連到讀過的《原子習慣》。</p></div>
-    <div class="stage-panel" role="tabpanel" id="sp3" aria-labelledby="st3" hidden><p><strong>留下對自己有用的重點，用自己的話寫。</strong></p><p>例子：整篇文章只寫下一句「把書放在咖啡機旁邊，比設鬧鐘有用」。</p></div>
-    <div class="stage-panel" role="tabpanel" id="sp4" aria-labelledby="st4" hidden><p><strong>拿來做決定、解決問題，或寫成作品。</strong></p><p>例子：照這句話安排一個 21 天晨讀實驗，結束後寫成一篇心得。</p></div>
-  </div>
-  <div class="quote">「終點是應用 (產出)，不應止於收藏。」</div>
+  <p class="dek">無論是用 AI、寫筆記，還是建知識庫，最終目的都是自己</p>
+  <div class="quote">「筆記最重要、最根本的目的就是：<span style="white-space:nowrap">『拿來用』</span>，如果不能為自己所用，就不需要記錄。」<div class="quote-src">《筆記的方法》，劉少楠、劉白光</div></div>
+  <p>很多人訂了 AI，卻不知道拿它做什麼。<mark>第一步是先想清楚「我想完成什麼」</mark>，再把自己的經驗集中在同一個地方。AI 放大的是明確的目的；目的模糊時，它放大的是焦慮。</p>
 
   <figure><img src="/assets/talks/obsidian-ai-2026/figs/future.webp" width="1500" height="844" loading="lazy" decoding="async" alt="資訊圖：筆記是為了增援未來的自己，左邊是過去的知識，右邊是 AI 整理，中間是回到自己"></figure>
 
-  <h3>兩種筆記，交給不同的人</h3>
-  <div class="duo">
-    <div class="b"><h5>外部資料庫</h5><p>文章、影片、貼文。可以交給 AI 代管。</p></div>
-    <div class="b me"><h5>第二大腦</h5><p>決策脈絡、執行記錄、經驗反思。必須自己整理。</p></div>
-  </div>
-  <p class="dek">區分來自電腦玩物站長 Esor</p>
-
   <div class="cards">
-    <details class="card"><summary><span class="card-tag">目的</span>為什麼要用自己的話寫</summary><div class="card-body">
-      <p>「筆記最重要、最根本的目的就是：『拿來用』，如果不能為自己所用，就不需要記錄。」──《筆記的方法》，劉少楠、劉白光</p>
-      <p><strong>有目的的知識管理，以我為主，不要漫無目的的紀錄。</strong></p>
+    <details class="card"><summary><span class="card-tag">目的</span>值得紀錄的事情：關於自己</summary><div class="card-body">
+      <ul class="list">
+        <li><strong>自己的想法</strong>：讀到、聽到什麼之後，你怎麼看</li>
+        <li><strong>自己的情緒、感覺</strong>：當下的心情，事後很難還原</li>
+        <li><strong>未來自己可以用的</strong>：下次遇到同樣的事，翻出來就能用</li>
+        <li><strong>自己的實戰經驗</strong>：詳細、客觀記錄決策的過程與結果，之後用來復盤、反思、總結成 SOP。記憶不可靠，所以要寫下來</li>
+      </ul>
+      <p><strong>以自己的目的為主，不記、不學對自己沒用的東西。</strong></p>
       <p>存一篇筆記之前，先問自己：我為什麼要記？之後會用在哪裡？答不出來的，先不存也沒關係，真的需要時再查就好。</p>
     </div></details>
     <details class="card"><summary><span class="card-tag">理論</span>必要難度：費力一點，記得比較久</summary><div class="card-body">
       <p>「必要難度理論」（Desirable Difficulties）由心理學家 Robert Bjork 在 1994 年提出：學習時遇到適度的困難，記憶反而留得比較久。</p>
       <p>「想要越完整連接，就越費時，但未來也就越容易提取。」</p>
       <p><strong>為什麼我要引用這句話？</strong>因為筆記要經過自己的大腦，例如用自己的話寫一段。只要多這一點點難度，這個概念、這段經驗就會在腦中留得比較久。</p>
-    </div></details>
-    <details class="card"><summary><span class="card-tag">轉變</span>筆記多了一個讀者</summary><div class="card-body">
-      <p>過去的筆記是寫給自己看，現在的筆記同時也是寫給 AI 看，但最終服務的對象仍然是自己。</p>
     </div></details>
   </div>
 
@@ -595,7 +608,66 @@ figcaption a{color:inherit}
 </section>
 
 <section class="sec" id="s2">
-  <div class="sec-head"><span class="sec-num">02</span><h2>Obsidian 是什麼</h2></div>
+  <div class="sec-head"><span class="sec-num">02</span><h2>知識管理與人機分工</h2></div>
+  <p class="dek">目的不同，AI 介入的程度也不同</p>
+
+  <h3>知識管理四步驟</h3>
+  <div class="gl-wrap">
+    <p class="gl-hint">名詞小膠囊：點開看解釋</p>
+    <div class="gl-row">
+      <details class="gl"><summary>個人知識管理 <span>PKM</span></summary><div class="gl-body"><p>Personal Knowledge Management。把自己的經驗與吸收的資訊，轉換成自己的體系。包含蒐集、組織、儲存、應用一系列過程，每一步都為最終的目的服務。</p></div></details>
+    </div>
+  </div>
+  <div class="flow-cap">點每一格看例子</div>
+  <div class="stages" id="stages">
+    <div class="pipe" role="tablist" aria-label="知識管理四步驟">
+      <button class="p" role="tab" id="st1" aria-controls="sp1" aria-selected="true"><b>抓取</b><span>收進來</span></button><div class="ar">→</div>
+      <button class="p" role="tab" id="st2" aria-controls="sp2" aria-selected="false" tabindex="-1"><b>組織</b><span>放對地方</span></button><div class="ar">→</div>
+      <button class="p" role="tab" id="st3" aria-controls="sp3" aria-selected="false" tabindex="-1"><b>提煉</b><span>寫成自己的話</span></button><div class="ar">→</div>
+      <button class="p" role="tab" id="st4" aria-controls="sp4" aria-selected="false" tabindex="-1"><b>應用</b><span>拿來用</span></button>
+    </div>
+    <div class="stage-panel" role="tabpanel" id="sp1" aria-labelledby="st1"><p><strong>先收到同一個地方，不急著整理。</strong></p><p>例子：滑到一篇談習慣的文章，覺得有用，先存進收件匣。</p></div>
+    <div class="stage-panel" role="tabpanel" id="sp2" aria-labelledby="st2" hidden><p><strong>分類、加標籤，讓自己和 AI 之後都找得到。</strong></p><p>例子：這篇文章歸到「文章」資料夾，標上「習慣」，再連到讀過的《原子習慣》。</p></div>
+    <div class="stage-panel" role="tabpanel" id="sp3" aria-labelledby="st3" hidden><p><strong>留下對自己有用的重點，用自己的話寫。</strong></p><p>例子：整篇文章只寫下一句「把書放在咖啡機旁邊，比設鬧鐘有用」。</p></div>
+    <div class="stage-panel" role="tabpanel" id="sp4" aria-labelledby="st4" hidden><p><strong>拿來做決定、解決問題，或寫成作品。</strong></p><p>例子：照這句話安排一個 21 天晨讀實驗，結束後寫成一篇心得。</p></div>
+  </div>
+  <div class="quote">「終點是應用 (產出)，不應止於收藏。」</div>
+
+  <h3>人與 AI 如何協作分工？</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>步驟</th><th>AI 可以幫忙</th><th>自己要做</th></tr></thead>
+    <tbody>
+      <tr><td>抓取</td><td>抓全文、存檔</td><td>決定哪些值得收。大量存進來卻沒讀過，只是知識搬運工</td></tr>
+      <tr><td>組織</td><td>分類、加標籤、補連結，大量節省時間</td><td>訂規則、確認計畫</td></tr>
+      <tr><td>提煉</td><td>從大量筆記裡找出相關的，提供建議</td><td>用自己的話寫下觀點</td></tr>
+      <tr><td>應用</td><td>協助產出草稿</td><td>做決定、實際去做</td></tr>
+    </tbody>
+  </table></div>
+  <p><mark>AI 目前最適合在「組織」這一步幫忙。</mark>越往後面，越需要自己的判斷。</p>
+
+  <h3>不同目的的 vault（儲存庫），AI 介入程度不同</h3>
+  <div class="spectrum">
+    <div class="sp-who"><span>AI 全面代管</span><span>全部人工整理</span></div>
+    <div class="sp-bar" aria-hidden="true"><i class="sp-dot" style="--at:5%"></i><i class="sp-dot" style="--at:76%"></i></div>
+    <div class="sp-ends">
+      <div><h5>外部資料庫</h5><p>文章、影片、貼文</p></div>
+      <div><h5>第二大腦</h5><p>決策脈絡、執行記錄、經驗反思</p><p>AI 可以幫忙整理，內容主要由自己產出</p></div>
+    </div>
+  </div>
+  <figure class="mini-quote">
+    <blockquote>我不會稱 AI 是可以取代我們的第二大腦，因為我對第二大腦的嚴格定義在於我的專案、任務、行動與經驗管理，而這部分大多時候依然需要自己手動定義、整理與改寫，例如我讓 AI 處理參考資料，但是我需要自己寫下為什麼這樣做、如何做，以及怎麼做得更好。</blockquote>
+    <figcaption>整理自電腦玩物站長 Esor，<a href="https://www.playpcesor.com/2026/04/ai-codex.html" target="_blank" rel="noopener">AI 結合卡片盒筆記法</a>（文字略有調整）</figcaption>
+  </figure>
+
+  <div class="cards">
+    <details class="card"><summary><span class="card-tag">轉變</span>筆記多了一個讀者</summary><div class="card-body">
+      <p>過去的筆記是寫給自己看，現在的筆記同時也是寫給 AI 看，但最終服務的對象仍然是自己。</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="sec" id="s3">
+  <div class="sec-head"><span class="sec-num">03</span><h2>Obsidian 是什麼</h2></div>
   <p class="dek">筆記就是你電腦裡的純文字檔</p>
 
   <div class="readers" role="img" aria-label="同一個資料夾，檔案總管、Obsidian、AI 三種方式都能讀">
@@ -649,8 +721,8 @@ figcaption a{color:inherit}
   </div>
 </section>
 
-<section class="sec" id="s3">
-  <div class="sec-head"><span class="sec-num">03</span><h2>把 AI 接上 Obsidian</h2></div>
+<section class="sec" id="s4">
+  <div class="sec-head"><span class="sec-num">04</span><h2>把 AI 接上 Obsidian</h2></div>
   <p class="dek">AI 工具不限，Claude Cowork、Codex、Antigravity 都可以</p>
   <h3>聊天 AI 和 AI Agent 差在哪？</h3>
   <div class="table-wrap"><table>
@@ -702,6 +774,19 @@ figcaption a{color:inherit}
         </tbody>
       </table></div>
       <p>只寫一般筆記，可以先不裝。要請 AI 做資料表或白板，再裝就好。Skills 只是說明書，不會多給 AI 任何權限。</p>
+      <p><strong>怎麼安裝</strong></p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>你用的工具</th><th>安裝方式</th></tr></thead>
+        <tbody>
+          <tr><td>Claude</td><td>到 <a href="https://claude.ai/customize/plugins/id/a38fa062-ebd3-48e0-9a0a-1875a6e94ad5%40anthropic-plugin-directory" target="_blank" rel="noopener">Claude 外掛目錄的 Obsidian 頁面</a>加入</td></tr>
+          <tr><td>ChatGPT、Codex</td><td>到 <a href="https://chatgpt.com/plugins/plugins_6aee4fde227881919d61b034b1c31096" target="_blank" rel="noopener">ChatGPT 外掛目錄的 Obsidian 頁面</a>加入</td></tr>
+          <tr><td>Antigravity</td><td>到 <a href="https://antigravity.google/docs/marketplace/?plugin=obsidian#browse-marketplace-plugins" target="_blank" rel="noopener">Antigravity Marketplace</a> 安裝</td></tr>
+        </tbody>
+      </table></div>
+      <div class="copybox"><div class="cb-head"><span>Claude Code：在對話裡輸入這兩行</span><button class="btn copy" type="button">複製</button></div><pre>/plugin marketplace add obsidianmd/obsidian-skills
+/plugin install obsidian@obsidian-skills</pre></div>
+      <div class="copybox"><div class="cb-head"><span>其他工具：在終端機執行（要先安裝 Node.js）</span><button class="btn copy" type="button">複製</button></div><pre>npx skills add https://github.com/obsidianmd/obsidian-skills</pre></div>
+      <p>裝好後重新開一個對話，問 AI「你現在有哪些 Obsidian 的 Skill？」，列得出來就是裝好了。最新步驟以<a href="https://github.com/obsidianmd/obsidian-skills" target="_blank" rel="noopener">官方安裝說明</a>為準。</p>
     </div></details>
     <details class="card"><summary><span class="card-tag">3</span>加上官方 CLI：讓 AI 操作 Obsidian</summary><div class="card-body">
       <p>你平常用滑鼠點的功能，CLI 讓 AI 用一行文字做到：</p>
@@ -751,8 +836,8 @@ figcaption a{color:inherit}
   </table></div>
 </section>
 
-<section class="sec" id="s4">
-  <div class="sec-head"><span class="sec-num">04</span><h2>案例一：日常主要 vault</h2></div>
+<section class="sec" id="s5">
+  <div class="sec-head"><span class="sec-num">05</span><h2>案例一：日常主要 vault</h2></div>
   <p class="dek">重點是，要用的時候找得到</p>
   <p>我從 2025 年 12 月 2 日寫下第一篇 Obsidian 日記。到 2026 年 12 月 24 日，累積了：</p>
   <div class="stats">
@@ -845,6 +930,7 @@ summary: 用兩分鐘起步與習慣堆疊，養成每天晨讀
         <div><code>ob-quarterly-review</code><br>季覆盤：照《復盤寫作術》介紹的 12 題框架討論</div>
         <div><code>ob-search</code><br>搜尋：撈出相關筆記，綜合回答</div>
       </div>
+      <p>想拿去用，<a href="#a2">附錄 B</a> 有其中四個的簡化版。</p>
     </div></details>
     <details class="card"><summary><span class="card-tag">為什麼</span>覆盤為什麼要自己寫</summary><div class="card-body">
       <p>朱騏在《復盤寫作術》裡說，寫日記就是最簡單的覆盤，初學做每日加每週就夠了。</p>
@@ -857,12 +943,13 @@ summary: 用兩分鐘起步與習慣堆疊，養成每天晨讀
   </div>
 </section>
 
-<section class="sec" id="s5">
-  <div class="sec-head"><span class="sec-num">05</span><h2>案例二：魔獸遊記《說與火聽》</h2></div>
+<section class="sec" id="s6">
+  <div class="sec-head"><span class="sec-num">06</span><h2>案例二：魔獸遊記《說與火聽》</h2></div>
   <p class="dek">把玩《魔獸世界：永恆》的過程，請 AI 寫成連載小說</p>
-  <div class="case-head">
-    <figure><img src="/assets/talks/obsidian-ai-2026/figs/wow.webp" width="1024" height="672" loading="lazy" decoding="async" alt="《說與火聽》第一集插圖：清晨的草原"></figure>
-    <p>我想知道，AI 能把我的遊玩過程寫成什麼樣的小說。</p>
+  <p>我想知道，AI 能把我的遊玩過程寫成什麼樣的小說。</p>
+  <div class="fig-pair">
+    <figure><img src="/assets/talks/obsidian-ai-2026/figs/wow.webp" width="1024" height="672" loading="lazy" decoding="async" alt="《說與火聽》第一集插圖：清晨的草原"><figcaption>第一集：清晨的草原</figcaption></figure>
+    <figure><img src="/assets/talks/obsidian-ai-2026/figs/wow10.webp" width="1024" height="672" loading="lazy" decoding="async" alt="《說與火聽》第十集插圖：星空下的曠野，主角跪在火堆旁，掌心伸向火，身邊一頂小帳篷"><figcaption>第十集：自己的火</figcaption></figure>
   </div>
 
   <h3>Obsidian 怎麼用：給 AI 一個不會忘記的地方</h3>
@@ -888,6 +975,17 @@ summary: 用兩分鐘起步與習慣堆疊，養成每天晨讀
   <h3>一集怎麼寫出來</h3>
   <figure><img src="/assets/talks/obsidian-ai-2026/figs/story.webp" width="1500" height="1000" loading="lazy" decoding="async" alt="圖解：我去玩和截圖，AI 讀筆記寫稿，我審稿修改，AI 發布，再回到下一集"></figure>
   <div class="cards">
+    <details class="card"><summary><span class="card-tag">Skill</span>這個 vault 裡的四個 Skill</summary><div class="card-body">
+      <div class="table-wrap"><table>
+        <thead><tr><th>Skill</th><th>做什麼</th></tr></thead>
+        <tbody>
+          <tr><td><code>wow-screenshots</code></td><td>整理遊戲截圖：認出地點、任務和人物，自動命名、歸檔，並抄下畫面上的任務文字</td></tr>
+          <tr><td><code>wow-episode</code></td><td>寫一集：先讀設定集和我的筆記，提出故事走向，我同意後才寫</td></tr>
+          <tr><td><code>wow-polish</code></td><td>修稿：分三次檢查，依序是遊戲知識、各種族的用語、文風</td></tr>
+          <tr><td><code>wow-publish</code></td><td>定稿後收尾：把新內容寫回設定集，配好插圖，更新閱讀頁</td></tr>
+        </tbody>
+      </table></div>
+    </div></details>
     <details class="card"><summary><span class="card-tag">發布</span>不只寫，還能放上網頁、自動發文</summary><div class="card-body">
       <ul class="list">
         <li><strong>放上網頁</strong>：定稿後，AI 把每集筆記組成一個閱讀頁，插圖也一起放好。</li>
@@ -911,8 +1009,8 @@ summary: 用兩分鐘起步與習慣堆疊，養成每天晨讀
   <p class="src-line">延伸閱讀：<a href="https://vocus.cc/article/6b1c00e9fd897800012279bf" target="_blank" rel="noopener">《說與火聽》系列介紹文</a></p>
 </section>
 
-<section class="sec" id="s6">
-  <div class="sec-head"><span class="sec-num">06</span><h2>案例三：iPAS AI 應用規劃師</h2></div>
+<section class="sec" id="s7">
+  <div class="sec-head"><span class="sec-num">07</span><h2>案例三：iPAS AI 應用規劃師</h2></div>
   <p class="dek">目的只有一個：通過 iPAS AI 應用規劃師中級</p>
   <figure><img src="/assets/talks/obsidian-ai-2026/figs/ipas-loop.webp" width="1024" height="768" loading="lazy" decoding="async" alt="資訊圖：AI 備考複習迴圈，概念筆記、變形模擬題、標記錯題、逐題講解、手機閃卡，讓錯題主動回來找你"></figure>
   <p><mark>這個 vault 沒有當第二大腦</mark>，記憶與理解交給考試驗收。</p>
@@ -955,8 +1053,8 @@ summary: 用兩分鐘起步與習慣堆疊，養成每天晨讀
 
 <div class="part-break"><span class="p-n">PART 03</span><h2>同步、備份與安全</h2></div>
 
-<section class="sec" id="s7" style="padding-top:0">
-  <div class="sec-head"><span class="sec-num">07</span><h2>筆記怎麼同步、怎麼救回來</h2></div>
+<section class="sec" id="s8" style="padding-top:0">
+  <div class="sec-head"><span class="sec-num">08</span><h2>同步與備份</h2></div>
   <p class="dek">同步會把你的錯誤也一起同步過去</p>
 
   <div class="table-wrap"><table>
@@ -1018,14 +1116,18 @@ summary: 用兩分鐘起步與習慣堆疊，養成每天晨讀
     </div></details>
   </div>
 
-  <h3>讓 AI 動手之前的三層防線</h3>
-  <figure><img src="/assets/talks/obsidian-ai-2026/figs/guards.webp" width="1500" height="1000" loading="lazy" decoding="async" alt="圖解：三層防線。用文字交代，可能忘記；用設定擋住，只擋名單上的；出事能救回，有期限"></figure>
+</section>
+
+<section class="sec" id="s9">
+  <div class="sec-head"><span class="sec-num">09</span><h2>三道防線</h2></div>
+  <p class="dek">讓 AI 動手之前，先準備好</p>
+  <figure><img src="/assets/talks/obsidian-ai-2026/figs/guards.webp" width="1500" height="681" loading="lazy" decoding="async" alt="圖解：三道防線。用文字交代，可能忘記；用設定擋住，只擋名單上的；出事能救回，有期限"></figure>
   <ol class="list">
     <li><strong>用文字交代</strong>：寫在 Skill、<code>AGENTS.md</code>，或口頭說「不要刪檔」，都只是拜託，不是規定</li>
     <li><strong>用設定擋住</strong>（hook、deny 清單）：擋得了刪除，擋不了 AI 把整篇內容清空再存檔</li>
     <li><strong>出事能救回</strong>（垃圾桶、版本歷史、Git）：過期的、還沒備份到的，救不回來</li>
   </ol>
-  <p><mark>每一層都有擋不到的時候，所以三層都要有。</mark></p>
+  <p><mark>每一道都有擋不到的時候，所以三道都要有。</mark></p>
 
   <div class="gl-wrap">
     <p class="gl-hint">點開膠囊，複製提示詞貼給你的 AI，它會幫你設定</p>
@@ -1068,8 +1170,8 @@ summary: 用兩分鐘起步與習慣堆疊，養成每天晨讀
 
 <div class="part-break"><span class="p-n">結尾</span><h2>哪些事留給自己</h2></div>
 
-<section class="sec" id="s8" style="padding-top:0">
-  <div class="sec-head"><span class="sec-num">08</span><h2>大腦不外包</h2></div>
+<section class="sec" id="s10" style="padding-top:0">
+  <div class="sec-head"><span class="sec-num">10</span><h2>大腦不外包</h2></div>
   <div class="note"><p><mark>全部都叫 AI 寫的知識庫，不叫第二大腦。</mark></p><p>不做知識搬運工。請 AI 寫進去之前，要留下自己的想法。</p></div>
 
   <div class="tree">
@@ -1100,12 +1202,12 @@ summary: 用兩分鐘起步與習慣堆疊，養成每天晨讀
   <p>用自己的話做筆記，目的是增加必要難度，在自己的大腦劃個刻痕，留下一點印象。<mark>未經消化的資訊不是知識，只是另一種形式的囤積。</mark></p>
   <p class="src-line">出自我的文章：<a href="https://vocus.cc/article/6a1fcbcefd897800012eb2f8" target="_blank" rel="noopener">再讀《筆記的方法》換了工具，多了 AI，筆記這件事還是以我為主</a></p>
 
-  <p style="margin-top:34px">今天的三個案例，AI 都幫了很多忙，但日記是我自己寫的，遊戲是我自己玩的，考試也是我自己去考的。</p>
-  <p class="ask">你的筆記裡，哪一塊你想留給自己寫？</p>
+  <p style="margin-top:34px">今天的三個案例，AI 做了大大小小的工作，但我都有保留自己的一部分：日記是我自己寫的，遊戲過程是我自己玩的，模擬題與複習是我自己做的。</p>
+  <p class="ask">今天回去，你想先為自己記下哪一件事？</p>
 </section>
 
-<section class="sec" id="s9">
-  <div class="sec-head"><span class="sec-num">09</span><h2>下課後可以先做的事</h2></div>
+<section class="sec" id="s11">
+  <div class="sec-head"><span class="sec-num">11</span><h2>下課後可以先做的事</h2></div>
   <ol class="list">
     <li>下載 Obsidian，開一個空資料夾當 vault。</li>
     <li>到設定 → 檔案與連結，把刪除的檔案改成移到 <code>.trash</code> 資料夾。</li>
@@ -1115,8 +1217,8 @@ summary: 用兩分鐘起步與習慣堆疊，養成每天晨讀
   </ol>
 </section>
 
-<section class="sec" id="s10">
-  <div class="sec-head"><span class="sec-num">10</span><h2>延伸閱讀</h2></div>
+<section class="sec" id="s12">
+  <div class="sec-head"><span class="sec-num">12</span><h2>延伸閱讀</h2></div>
   <h3>我的文章</h3>
   <ul class="src-list list">
     <li><a href="https://vocus.cc/article/6a1fcbcefd897800012eb2f8" target="_blank" rel="noopener">再讀《筆記的方法》換了工具，多了 AI，筆記這件事還是以我為主</a></li>
@@ -1137,12 +1239,263 @@ summary: 用兩分鐘起步與習慣堆疊，養成每天晨讀
     <li><a href="https://obsidian.md/help/sync-notes" target="_blank" rel="noopener">Sync your notes across devices</a>（Obsidian 官方）</li>
     <li><a href="https://obsidian.md/help/backup" target="_blank" rel="noopener">Back up your notes</a>（Obsidian 官方）</li>
     <li><a href="https://obsidian.md/help/connectors" target="_blank" rel="noopener">Connectors</a>（Obsidian 官方）</li>
+    <li><a href="https://github.com/obsidianmd/obsidian-skills" target="_blank" rel="noopener">Obsidian Skills 安裝說明</a>（Obsidian 官方）</li>
     <li><a href="https://obsidian.md/help/cli" target="_blank" rel="noopener">Obsidian CLI</a>（Obsidian 官方）</li>
     <li><a href="https://obsidian.md/sync" target="_blank" rel="noopener">Obsidian Sync 方案與價格</a>、<a href="https://obsidian.md/clipper" target="_blank" rel="noopener">Obsidian Web Clipper</a>（Obsidian 官方）</li>
     <li><a href="https://support.claude.com/en/articles/13345190-get-started-with-cowork" target="_blank" rel="noopener">Get started with Cowork</a>（Claude 官方）</li>
     <li><a href="https://community.obsidian.md/plugins/editing-toolbar" target="_blank" rel="noopener">Editing Toolbar</a>、<a href="https://community.obsidian.md/plugins/calendar-reborn" target="_blank" rel="noopener">Calendar Reborn</a>、<a href="https://community.obsidian.md/plugins/obsidian-excalidraw-plugin" target="_blank" rel="noopener">Excalidraw</a> 外掛頁</li>
     <li>各家雲端硬碟的救回期限：<a href="https://support.google.com/drive/answer/2405957" target="_blank" rel="noopener">Google</a>、<a href="https://support.microsoft.com/en-us/office/restore-deleted-files-or-folders-in-onedrive-949ada80-0026-4db3-a953-c99083e6a84f" target="_blank" rel="noopener">OneDrive</a>、<a href="https://support.apple.com/guide/icloud/recover-deleted-files-mmae56ea1ca5/icloud" target="_blank" rel="noopener">iCloud</a>、<a href="https://help.dropbox.com/delete-restore/recover-deleted-files-folders" target="_blank" rel="noopener">Dropbox</a></li>
   </ul>
+</section>
+
+<div class="part-break"><span class="p-n">附錄</span><h2>帶回去慢慢用</h2></div>
+
+<section class="sec" id="a1" style="padding-top:0">
+  <div class="sec-head"><span class="sec-num">A</span><h2>Markdown 語法</h2></div>
+  <p class="dek">不用背，要用的時候再回來查</p>
+  <div class="cards">
+    <details class="card"><summary><span class="card-tag">排版</span>段落、換行、標題</summary><div class="card-body">
+      <div class="copybox"><div class="cb-head"><span>這樣寫</span><button class="btn copy" type="button">複製</button></div><pre># H1 標題
+## H2 標題
+### H3 標題
+
+段落之間空一行。
+
+---</pre></div>
+      <ul class="list"><li>標題最多到 H6，<code>#</code> 後面要空一格，層級依序往下。</li><li>換行：行尾加兩個空白再按 Enter，或插入 <code>&lt;br&gt;</code>。</li><li>分隔線：<code>---</code> 或 <code>***</code>，前面要空一行。</li></ul>
+    </div></details>
+    <details class="card"><summary><span class="card-tag">強調</span>粗體、斜體、螢光筆</summary><div class="card-body">
+      <div class="copybox"><div class="cb-head"><span>這樣寫</span><button class="btn copy" type="button">複製</button></div><pre>*斜體*
+**粗體**
+***粗斜體***
+~~刪除線~~
+==螢光筆==</pre></div>
+      <p>螢光筆是 Obsidian 的寫法，其他軟體不一定支援。</p>
+    </div></details>
+    <details class="card"><summary><span class="card-tag">清單</span>項目、編號、待辦</summary><div class="card-body">
+      <div class="copybox"><div class="cb-head"><span>這樣寫</span><button class="btn copy" type="button">複製</button></div><pre>- 項目 A
+  - 次項目 A1
+
+1. 步驟一
+2. 步驟二
+
+- [ ] 待辦事項
+- [x] 已完成事項</pre></div>
+    </div></details>
+    <details class="card"><summary><span class="card-tag">連結</span>網址與圖片</summary><div class="card-body">
+      <div class="copybox"><div class="cb-head"><span>這樣寫</span><button class="btn copy" type="button">複製</button></div><pre>[可見文字](https://example.com)
+[帶提示文字](https://example.com "提示文字")
+
+![替代文字](圖片網址或路徑)
+![替代文字|300](圖片網址或路徑)
+![替代文字|300x200](圖片網址或路徑)</pre></div>
+      <p>直線後面的數字是圖片寬度，或寬 x 高，這是 Obsidian 的寫法。</p>
+    </div></details>
+    <details class="card"><summary><span class="card-tag">雙鏈</span>Obsidian 的筆記連結</summary><div class="card-body">
+      <div class="copybox"><div class="cb-head"><span>這樣寫</span><button class="btn copy" type="button">複製</button></div><pre>[[筆記名稱]]
+[[筆記名稱|顯示的文字]]
+[[筆記名稱#標題]]
+[[筆記名稱#^段落編號]]
+
+![[筆記名稱]]</pre></div>
+      <ul class="list"><li>前面加驚嘆號，會把那篇筆記或圖片直接顯示出來。</li><li>輸入 <code>#^</code> 時，Obsidian 會列出段落讓你選，並自動產生編號。想自己命名，就在段落最後加上 <code> ^編號</code>，編號用英文、數字和連字號。</li></ul>
+    </div></details>
+    <details class="card"><summary><span class="card-tag">提示</span>有顏色的提示區塊</summary><div class="card-body">
+      <div class="copybox"><div class="cb-head"><span>這樣寫</span><button class="btn copy" type="button">複製</button></div><pre>&gt; [!note] 自訂標題
+&gt; 備註訊息
+
+&gt; [!tip]
+&gt; 提示
+
+&gt; [!important]
+&gt; 重要
+
+&gt; [!warning]
+&gt; 警告</pre></div>
+      <p>標題可以不寫。類型後面加 <code>-</code>，例如 <code>[!note]-</code>，就會預設收合。</p>
+    </div></details>
+    <details class="card"><summary><span class="card-tag">表格</span>表格</summary><div class="card-body">
+      <div class="copybox"><div class="cb-head"><span>這樣寫</span><button class="btn copy" type="button">複製</button></div><pre>| 欄位 | 描述 | 備註 |
+| :--- | :---: | ---: |
+| A | 說明 A | **粗體** |
+| B | 說明 B | `程式碼` |</pre></div>
+      <ul class="list"><li>表格前面要空一行。</li><li>冒號決定對齊方向，範例依序是靠左、置中、靠右。</li><li>格子裡要換行用 <code>&lt;br&gt;</code>。程式碼區塊和引用區塊不能放進表格。</li></ul>
+    </div></details>
+    <details class="card"><summary><span class="card-tag">引用</span>引用與程式碼</summary><div class="card-body">
+      <div class="copybox"><div class="cb-head"><span>這樣寫</span><button class="btn copy" type="button">複製</button></div><pre>&gt; 這是一段引用文字。
+&gt;&gt; 引用裡面再引用。
+
+行內程式碼：`const x = 1`
+
+```js
+function greet(name) {
+  return `Hello, ${name}!`;
+}
+```</pre></div>
+      <p>三個反引號後面寫語言名稱，程式碼會自動上色。</p>
+    </div></details>
+    <details class="card"><summary><span class="card-tag">進階</span>註腳、跳脫字元、數學、HTML</summary><div class="card-body">
+      <div class="copybox"><div class="cb-head"><span>這樣寫</span><button class="btn copy" type="button">複製</button></div><pre>帶註腳的文字[^1]
+
+[^1]: 註腳內容
+
+\*不會變成斜體\*
+
+$E = mc^2$
+
+$$
+E = mc^2
+$$
+
+H&lt;sub&gt;2&lt;/sub&gt;O、x&lt;sup&gt;2&lt;/sup&gt;、&lt;u&gt;底線&lt;/u&gt;
+&lt;span style="color:blue"&gt;藍色文字&lt;/span&gt;
+
+&lt;details&gt;&lt;summary&gt;點開看內容&lt;/summary&gt;
+摺疊起來的內容
+&lt;/details&gt;</pre></div>
+      <ul class="list"><li>想直接顯示符號，就在前面加反斜線。適用 <code>\ ` * _ { } [ ] ( ) # + - . !</code></li><li>數學公式用 LaTeX 語法：一對錢字號放在句子裡，兩對錢字號獨立置中。</li></ul>
+    </div></details>
+  </div>
+  <p><strong>寫作時的習慣</strong>：標題寫清楚、長文分段、英文和數字旁邊留空格，標點前後一致。自己和 AI 都會比較好讀。</p>
+</section>
+
+<section class="sec" id="a2">
+  <div class="sec-head"><span class="sec-num">B</span><h2>四個入門 Skill</h2></div>
+  <p class="dek">從我使用的 Skill 簡化而來，不限定資料夾結構</p>
+  <p>Skill 就是一份寫給 AI 的 SOP。先拿去用，再照自己的習慣慢慢改。</p>
+  <h3>怎麼開始</h3>
+  <ol class="list">
+    <li>先複製下面這段，貼給你的 AI。</li>
+    <li>再挑一個 Skill，複製全文貼上。建議從 <code>ob-search</code> 開始，它只讀不寫。</li>
+    <li>重新開一個對話，用「怎麼叫它」的那句話試試看。</li>
+  </ol>
+  <div class="copybox"><div class="cb-head"><span>請 AI 幫你安裝</span><button class="btn copy" type="button">複製</button></div><pre>我接下來會貼上一份 Skill 的內容，請幫我安裝在目前這個 vault，只在這裡生效。
+1. 先查我現在用的工具，Skill 要放在哪個資料夾，照官方文件的規定。
+2. 用 Skill 的 name 建一個資料夾，把內容原封不動存成 SKILL.md。
+3. 如果已經有同名的 Skill，先問我，不要覆蓋。
+4. 完成後告訴我檔案存在哪裡，以及要不要重新啟動。</pre></div>
+  <div class="cards">
+    <details class="card"><summary><span class="card-tag">Skill</span><span><code>ob-search</code> 搜尋：找出相關筆記，附上檔名回答</span></summary><div class="card-body">
+      <p><strong>怎麼叫它</strong>：「我有沒有寫過跟習慣有關的筆記？」</p>
+      <div class="copybox"><div class="cb-head"><span>SKILL.md</span><button class="btn copy" type="button">複製</button></div><pre>---
+name: ob-search
+description: 搜尋我的筆記並綜合回答。當我說「我有沒有寫過」「幫我找關於某主題的筆記」「綜合一下我對某件事的想法」時使用。
+---
+
+# 搜尋筆記
+
+## 1. 先弄清楚要什麼
+- 找筆記：列出相關的筆記就好。
+- 綜合想法：讀完筆記再回答。
+主題太模糊時，先問我一個問題。
+
+## 2. 先找候選，不要一次全部讀完
+1. 用檔名、標籤、摘要欄位和內文關鍵字搜尋。
+2. 換 2 到 3 個意思相近的詞再找一次。
+3. 排除 .trash、.obsidian 和 AI 工具自己的設定資料夾。
+4. 候選超過 20 篇時，先挑最相關的讀，並告訴我還有哪些沒讀。
+
+## 3. 回答
+- 每個說法都附上檔名，重要的附一句原文。
+- 分清楚三種來源：我自己寫的、我收藏的文章、你補充的知識。
+- 筆記之間有矛盾時，把兩邊都列出來。
+- 找不到就說找不到，不要用你的知識假裝是我的筆記。
+
+只讀不寫，不修改任何筆記。</pre></div>
+    </div></details>
+    <details class="card"><summary><span class="card-tag">Skill</span><span><code>ob-organize</code> 整理：先提計畫，你確認後才搬檔</span></summary><div class="card-body">
+      <p><strong>怎麼叫它</strong>：「整理收件匣」</p>
+      <div class="copybox"><div class="cb-head"><span>SKILL.md</span><button class="btn copy" type="button">複製</button></div><pre>---
+name: ob-organize
+description: 整理 Obsidian 收件匣。當我說「整理收件匣」「整理 inbox」「幫我歸檔這篇」時使用。先提計畫，等我確認後才動手。
+---
+
+# 整理收件匣
+
+## 開始前
+1. 讀根目錄的規則檔（AGENTS.md 或 CLAUDE.md）。沒有的話，看現有資料夾和幾篇筆記，歸納我平常怎麼放，先說給我聽。
+2. 找出收件匣資料夾。不確定是哪一個就問我。
+
+## 第一階段：只讀，提計畫
+逐篇讀完，列一張表：筆記｜建議放哪個資料夾｜要補的欄位或標籤｜可以連到哪篇舊筆記｜理由。
+- 只用現有的資料夾和標籤。需要新的，另外列出來問我。
+- 內容和舊筆記重複時，建議合併或互相連結，由我決定。
+- 不確定的寫「待確認」，不要猜。
+
+列完就停下來，等我回覆。
+
+## 第二階段：我確認後才執行
+1. 只做我同意的部分。
+2. 搬移檔案、補欄位、加連結。筆記內文不改寫。
+3. 檔案不刪除。真的不要的，移到 .trash 資料夾。
+4. 最後回報：搬了哪幾篇、改了什麼、哪些還沒處理。</pre></div>
+    </div></details>
+    <details class="card"><summary><span class="card-tag">Skill</span><span><code>ob-sprout</code> 發芽：從一篇筆記找出關聯和新問題</span></summary><div class="card-body">
+      <p><strong>怎麼叫它</strong>：「幫這篇筆記發芽」</p>
+      <div class="copybox"><div class="cb-head"><span>SKILL.md</span><button class="btn copy" type="button">複製</button></div><pre>---
+name: ob-sprout
+description: 讓筆記發芽。當我說「發芽」「這篇可以長出什麼」「這幾篇有什麼共同點」時使用。以筆記為種子，找出和舊筆記、其他領域的關聯。
+---
+
+# 筆記發芽
+
+## 1. 確定種子
+- 我指定了筆記或一段想法，就用它。
+- 我沒有指定，就看收件匣和最近幾天的日記，列出 3 到 5 個候選，優先列重複出現的想法，等我選。
+
+## 2. 找出主張
+用一句話寫出種子在說「什麼導致什麼」。不要只抓關鍵字。
+
+## 3. 找關聯
+- **我的筆記**：找 3 到 5 篇講同一個道理的舊筆記，附上檔名和一句原文。找不到就直接說。
+- **其他領域**：找 2 到 3 個不同領域的例子或理論。每一個都要說出共同的道理是什麼，說不出來就不要放。
+- 名言和研究不確定出處時，標明「出處待查」，不要編造。
+
+## 4. 寫成報告
+存到暫存資料夾（例如 _ai_output，沒有就先問我要放哪裡），內容包含：
+1. 種子：原本的想法
+2. 一句話的核心道理
+3. 和我的筆記的關聯
+4. 其他領域的例子
+5. 反面的看法：什麼情況下這個道理不成立
+6. 三個可以繼續想的問題
+
+不要替我下結論。最後的觀點由我自己寫。</pre></div>
+    </div></details>
+    <details class="card"><summary><span class="card-tag">Skill</span><span><code>ob-weekly-review</code> 週覆盤：讀日記、提問，心得由你寫</span></summary><div class="card-body">
+      <p><strong>怎麼叫它</strong>：「週覆盤」</p>
+      <div class="copybox"><div class="cb-head"><span>SKILL.md</span><button class="btn copy" type="button">複製</button></div><pre>---
+name: ob-weekly-review
+description: 陪我做週覆盤。當我說「週覆盤」「整理這週」「回顧上週」時使用。讀日記、提問、整理，心得由我自己寫。
+---
+
+# 週覆盤
+
+## 1. 確認範圍
+預設是最近七天，不含今天。先說出日期範圍，讓我確認。
+
+## 2. 讀素材
+讀這段期間的日記，有上一週的週記也一起讀。某天沒有日記就略過，不要補。
+
+## 3. 給我一份簡短整理
+- 這週最重要的一兩件事
+- 做完的、還沒做完的
+- 重複出現的想法或情緒
+- 上週說要做的事，有沒有進展
+每一點附上日期。全部不超過 200 字，不要替我詮釋心情。
+
+## 4. 一次問我一題，等我回答
+1. 這週滿意的一件事是什麼？
+2. 遇到什麼困難？當時怎麼處理？
+3. 學到什麼？下次會怎麼做？
+
+## 5. 寫進週記
+- 存成當週的週記，檔名照我原本的習慣。沒有週記就先問我要放哪裡。
+- 三題的答案用我的原話，只修錯字，不要加上你的推論。
+- 你的建議另外放一段，標明是 AI 寫的，最多一條。</pre></div>
+    </div></details>
+  </div>
+  <div class="note"><span class="t">第一次使用前</span><p>先在練習用的 vault 試過，確認 AI 會先提計畫、不會直接動手，再用在自己的筆記上。</p></div>
   <div class="foot">AI 分享教材　｜　佳臨</div>
 </section>
 

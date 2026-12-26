@@ -52,6 +52,7 @@ IMAGES = {
     "IMG_IPAS_VAULT": IPAS1 + "/file-20261129213853358.png",
     "IMG_IPAS_SKILLS": IPAS2 + "/file-20261129235533990.png",
     "IMG_WOW":      WOW + "/01/01-莫高雷草原.jpg",
+    "IMG_WOW10":    WOW + "/10/10-自己的火-v3.jpg",
     "IMG_REVIEW12": DIARY + "/file-20260403235431960.png",
     "IMG_P_DV": "1. Project/Obsidian × AI Agent 課程/assets/obsidian-ai-2026/12-dataview-official.png",
     "IMG_P_ET": "1. Project/Obsidian × AI Agent 課程/assets/obsidian-ai-2026/13-editing-toolbar-official.png",
@@ -61,7 +62,7 @@ IMAGES = {
     "IMG_LINES": "1. Project/Obsidian × AI Agent 課程/assets/obsidian-ai-2026/08-two-lines.jpg",
     "IMG_STORY": "1. Project/Obsidian × AI Agent 課程/assets/obsidian-ai-2026/09-story.jpg",
     "IMG_SYNC": "1. Project/Obsidian × AI Agent 課程/assets/obsidian-ai-2026/10-sync-backup.jpg",
-    "IMG_GUARDS": "1. Project/Obsidian × AI Agent 課程/assets/obsidian-ai-2026/11-three-guards.jpg",
+    "IMG_GUARDS": "1. Project/Obsidian × AI Agent 課程/assets/obsidian-ai-2026/11-three-guards-notitle.jpg",
     "IMG_AGENT":    "1. Project/Obsidian × AI Agent 課程/assets/obsidian-ai-2026/04-agent-vs-llm.png",
     "IMG_EXCALIDRAW": "1. Project/Obsidian × AI Agent 課程/assets/obsidian-ai-2026/05-excalidraw-official.png",
     # hero（女生版深色圖是同資料夾的 03-hero-dark-woman.jpg，想換改檔名即可）：深色頁用夜景、淺色頁用暖米色
